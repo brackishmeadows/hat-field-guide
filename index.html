@@ -1,0 +1,1682 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hat Field Guide</title><style>
+:root {color-scheme:light dark; --bg:#f7f4ec;--paper:#fffdfa;--ink:#262c28;--muted:#58645e;--line:#d3d6cc;--accent:#285e4a;--soft:#eaf0e7;--code:#202b27;--code-ink:#f2f2e6;--kw:#aed9a5;--num:#f9cb91;--comment:#9aafa8;--string:#e7b2d4;}
+@media(prefers-color-scheme:dark){:root{--bg:#18201e;--paper:#202925;--ink:#e6ebe3;--muted:#b8c5bd;--line:#46534d;--accent:#a5dbb6;--soft:#2b3b33;--code:#121b18;}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1.5rem}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:900px;margin:auto;padding:clamp(18px,5vw,62px);background:var(--paper);min-height:100vh}h1,h2,h3{line-height:1.22;letter-spacing:-.035em;color:var(--ink)}h1{font:700 clamp(2.65rem,7vw,4.2rem)/1.03 Georgia,serif;margin:0 0 .4rem;letter-spacing:-.055em}h1+p{color:var(--accent);font-size:.87rem;letter-spacing:.035em;border-bottom:2px solid var(--accent);padding-bottom:1.4rem}h2{font-size:clamp(1.55rem,4vw,2.1rem);margin:2.7rem 0 1rem;border-top:1px solid var(--line);padding-top:1.8rem}h3{font-size:1.27rem;margin:2rem 0 .65rem}p{margin:.75rem 0 1.05rem}a{color:var(--accent);text-underline-offset:.18em}nav{background:var(--soft);padding:1rem 1.4rem;border-radius:8px;margin:2rem 0}nav h2{margin:0;padding:0;border:0;font-size:1.25rem}nav ol{columns:2;column-gap:2rem;margin:.7rem 0;padding-left:1.5rem}nav li{break-inside:avoid;margin:.2rem 0}li{margin:.35em 0}li p{margin:.25em 0}hr{border:0;border-top:1px solid var(--line);margin:2rem 0}pre{font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;border-radius:7px;padding:1rem 1.15rem;overflow-x:auto;background:var(--code);color:var(--code-ink);margin:1.1rem 0;tab-size:4}pre.text{background:var(--soft);color:var(--ink);border:1px solid var(--line);margin-top:-.65rem}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.kw{color:var(--kw);font-weight:600}.num{color:var(--num)}.comment{color:var(--comment);font-style:italic}.string{color:var(--string)}table{width:100%;border-collapse:collapse;font-size:.92rem;margin:1.1rem 0 1.6rem}th,td{text-align:left;padding:.65rem .75rem;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{background:var(--soft);font-weight:650}td:first-child{font-weight:600}blockquote{border-left:3px solid var(--accent);margin:1.3rem 0;padding-left:1.2rem;color:var(--muted)}.codewrap{position:relative}.copy{position:absolute;top:.55rem;right:.55rem;font:600 12px system-ui;background:#35463d;color:#f7f7ed;border:1px solid #697b70;border-radius:5px;padding:.45rem .6rem;cursor:pointer}.codewrap pre{padding-right:4.5rem}.top{font-size:.82rem;float:right;color:var(--accent);letter-spacing:0;font-weight:500}footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;font-size:.85rem;color:var(--muted)}@media(max-width:560px){body{font-size:16px}nav ol{columns:1}main{padding:20px 16px}th,td{padding:.45rem .4rem}pre{font-size:13px}.top{float:none;display:block;margin-bottom:.4rem}}@media print{body,main{background:white;color:black}main{max-width:none;padding:0}pre{white-space:pre-wrap;background:#f2f3f0;color:black;border:1px solid #ddd}.kw,.num,.comment,.string{color:black}.copy,.top{display:none}h2,h3{break-after:avoid}table,pre{break-inside:avoid}nav ol{columns:2}}
+.walkthrough{border-left:3px solid var(--accent);background:var(--soft);border-radius:0 6px 6px 0;padding:.85rem 1rem;margin:.75rem 0 1.5rem;font-size:.96rem}.walkthrough strong{display:block;color:var(--accent);font-size:.83rem;letter-spacing:.025em;margin-bottom:.3rem}.walkthrough p{margin:0;line-height:1.65}@media print{.walkthrough{break-inside:avoid}}details{margin:1em 0;padding:.75em 1em;background:var(--soft);border-radius:6px}summary{cursor:pointer;color:var(--accent);font-weight:600}p code,li code{font-size:.93em;overflow-wrap:anywhere}pre.text:before{content:'Output';display:block;font:600 12px system-ui;margin-bottom:.45em;color:var(--accent)}@media print{details>*{display:block}}</style></head><body><main><h1 id="hat-field-guide">Hat Field Guide</h1>
+<p><strong>Write your first program, change a rule and see what happens.</strong></p>
+<p>A village has eight sacks of grain. Today it spends three. How many are left?
+In Hat you can write down what the village has, tell it what to spend and
+ask for the result. In a few pages you’ll be able to try the same purchase
+without spending a single sack.</p>
+<p>Hat is a small programming language. The program that reads your instructions
+and carries them out is called the <strong>interpreter</strong>. You can use
+it on its own. Everything through chapter 10 works without writing any C.</p>
+<p><a href="#1-first-encounter"><strong>Start by running three lines ↓</strong></a></p>
+<nav aria-labelledby="contents"><h2 id="contents">Contents</h2>
+<ol>
+<li><a href="#1-first-encounter">Run your first program</a></li>
+<li><a href="#2-values-and-expressions">Calculate and ask questions</a></li>
+<li><a href="#3-names-and-execution">Save instructions and run them</a></li>
+<li><a href="#4-branching-and-gates">Choose a path or stop early</a></li>
+<li><a href="#5-squares">Ask again with a square</a></li>
+<li><a href="#6-hatboxes">Try a change in a hatbox</a></li>
+<li><a href="#7-records-and-portable-behaviour">Work with records</a></li>
+<li><a href="#8-writing-readable-laws">Write readable rules</a></li>
+<li><a href="#9-checked-hat">Check a promise with keep</a></li>
+<li><a href="#12-design-notebook-keep">Repair a broken selection</a></li>
+<li><a href="#11-quick-reference">Quick reference</a></li>
+<li><a href="#10-the-host-boundary">Optional · Call Hat from C</a></li>
+</ol></nav>
+<h2 id="1-first-encounter"><a class="top" href="#contents">Contents ↑</a>1. Run your first program</h2>
+<p>On Windows, extract the Hat ZIP and open the <code>hat</code> folder.
+Look for <code>hat.exe</code>. That’s the interpreter. You can leave this
+guide open beside it.</p>
+<h3>Write the instructions</h3>
+<p>Open a plain text editor such as Notepad. Copy these three lines into
+a new file. Save it beside <code>hat.exe</code> as <code>example.hat</code>.
+In Notepad, choose <strong>All files</strong> under “Save as type” to avoid
+adding <code>.txt</code>.</p>
+<pre class="hat-source"><code class="language-hat"><span class="kw">let</span> grain <span class="num">8</span>
+<span class="kw">set</span> grain grain - <span class="num">3</span>
+grain</code></pre>
+<h3>Run the file</h3>
+<p>In File Explorer, click the address bar of that same folder, type
+<code>powershell</code> and press Enter. In the window that opens, type
+the following command and press Enter. This line goes into PowerShell.
+Only the three lines above belong in your file.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\hat<span class="op">.</span><span class="fu">exe</span> example<span class="op">.</span><span class="fu">hat</span></span></code></pre></div>
+<p>Hat prints the answer in the same window.</p>
+<pre class="text"><code>5</code></pre>
+<aside class="walkthrough"><strong>Read the middle line from right to left</strong>
+<p><code>let grain 8</code> gives the name <code>grain</code> its first value.
+In <code>set grain grain - 3</code>, the part <code>grain - 3</code> works
+out eight minus three. The part <code>set grain</code> tells Hat where to
+put the answer. The last line asks Hat to show the current value.</p></aside>
+<p><strong>Try it.</strong> Change the three to a six, save the file and run
+the command again. You should see <code>2</code>. Each run starts at the
+first line, so the village gets its eight sacks back.</p>
+<details><summary>Did something else happen?</summary>
+<p>If PowerShell can’t find <code>hat.exe</code>, type <code>dir</code>
+to list the files in the current folder. Check that you see both
+<code>hat.exe</code> and <code>example.hat</code>. If Hat runs but prints
+nothing, check the last line. <code>let</code> and <code>set</code> change
+what Hat remembers. The line containing just <code>grain</code> gives
+you something to see.</p></details>
+<h3>How to use the examples</h3>
+<p>For each complete example, replace the contents of <code>example.hat</code>,
+save and run the same command. The dark box holds the program. The paler
+box below it shows what Hat prints. Chapter 9 introduces a different command
+for programs that ask Hat to prove something.</p>
+<p>A calculation like <code>2 + 3</code> is an <strong>expression</strong>.
+An expression gives you a value. You can put it on a line by itself.</p>
+<pre class="hat-source"><code class="language-hat"><span class="num">2</span> + <span class="num">3</span></code></pre>
+<pre class="text"><code>5</code></pre>
+<p>Lines written directly in the file, outside any surrounding instructions,
+are at the <strong>top level</strong>. That’s where Hat prints results.
+You can also ask whether a statement is true. Hat answers with
+<code>1</code> for yes and <code>0</code> for no.</p>
+<pre class="hat-source"><code class="language-hat"><span class="kw">let</span> grain <span class="num">8</span>
+grain = <span class="num">5</span>
+grain
+<span class="kw">set</span> grain <span class="num">5</span>
+grain = <span class="num">5</span></code></pre>
+<pre class="text"><code>0
+8
+1</code></pre>
+<aside class="walkthrough"><strong>Why is the second answer eight?</strong><p>
+<code>grain = 5</code> asks a question. The grain stays at eight until
+<code>set grain 5</code> changes it. Then the same question gets a different answer.</p></aside>
+<h3>Breaking a line and leaving a note</h3>
+<p>Hat normally starts a new instruction on a new line. A plus sign needs
+another number, so you can finish the sum on the next line. A semicolon
+lets you put two instructions side by side. Hat ignores everything from
+<code>#</code> to the end of the line. That’s a <strong>comment</strong>,
+a note for whoever reads the program next.</p>
+<pre class="hat-source"><code class="language-hat"><span class="comment"># Today&#x27;s harvest</span>
+<span class="kw">let</span> grain <span class="num">4</span> +
+    <span class="num">3</span>
+<span class="kw">let</span> cost <span class="num">2</span>; <span class="kw">set</span> grain grain - cost
+grain</code></pre>
+<pre class="text"><code>5</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>The first let adds 4 and 3 despite the line break, producing 7. Cost is 2, so the set reduces grain to 5. The final read prints 5; the comment and semicolon produce no values of their own.</p></aside>
+<details><summary>Building the interpreter from source</summary>
+<p>If you already have <code>hat.exe</code>, skip this step. With GCC installed,
+run this command in the folder containing <code>hat.c</code>, <code>hat.h</code>
+and <code>hat_proof.inc</code>.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gcc</span> <span class="at">-std</span><span class="op">=</span>c11 <span class="at">-O2</span> hat.c <span class="at">-o</span> hat.exe</span></code></pre></div>
+</details>
+<h2 id="2-values-and-expressions"><a class="top" href="#contents">Contents ↑</a>2. Calculate and ask questions</h2>
+<p>A <strong>value</strong> is something Hat can remember or return as an answer. You’ve seen numbers. Here are the other shapes you’ll meet. You can come back to this table as you need it.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Kind</th>
+<th>Example</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Number</td>
+<td>12</td>
+<td>Signed integer</td>
+</tr>
+<tr class="even">
+<td>Null</td>
+<td>displayed as _</td>
+<td>No usable result</td>
+</tr>
+<tr class="odd">
+<td>Positional tuple</td>
+<td>(3,7)</td>
+<td>Ordered collection</td>
+</tr>
+<tr class="even">
+<td>Named tuple</td>
+<td>(hp:12,block:3)</td>
+<td>Ordered collection with labelled fields</td>
+</tr>
+<tr class="odd">
+<td>Scope</td>
+<td>[set hp hp - 1]</td>
+<td>Executable instructions</td>
+</tr>
+<tr class="even">
+<td>Text</td>
+<td>"Hi"</td>
+<td>Tuple of character codes</td>
+</tr>
+</tbody>
+</table>
+<p>Hat uses numbers for yes and no. Zero and a missing result (called <strong>null</strong>) count as false. Everything else counts as true, including negative numbers.</p>
+<h3 id="operators">Which calculation comes first?</h3>
+<p>In <code>2 + 3 * 4</code>, multiplication goes first, giving 14. Parentheses let you change the order. <code>(2 + 3) * 4</code> gives 20. Higher rows in this table go first.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Syntax</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>.hp, .0, .(i)</td>
+<td>Field, positional or computed index</td>
+</tr>
+<tr class="even">
+<td>~</td>
+<td>Logical negation</td>
+</tr>
+<tr class="odd">
+<td>*, /, %</td>
+<td>Multiply, divide, remainder</td>
+</tr>
+<tr class="even">
+<td>+, -</td>
+<td>Addition and subtraction</td>
+</tr>
+<tr class="odd">
+<td>&lt;, &lt;=, &gt;, &gt;=, in</td>
+<td>Comparison and membership</td>
+</tr>
+<tr class="even">
+<td>=</td>
+<td>Equality</td>
+</tr>
+<tr class="odd">
+<td>and, ^</td>
+<td>Logical conjunction</td>
+</tr>
+<tr class="even">
+<td>or, vertical bar</td>
+<td>Logical disjunction</td>
+</tr>
+<tr class="odd">
+<td>?</td>
+<td>Square</td>
+</tr>
+</tbody>
+</table>
+<p>For operations on the same row, work left to right. To check that a number lies between zero and ten, ask both questions explicitly with <code>0 &lt; x and x &lt; 10</code>.</p>
+<!-- run -->
+
+<pre class="hat-source"><code class="language-hat"><span class="num">7</span> / <span class="num">3</span>
+<span class="num">7</span> % <span class="num">3</span>
+<span class="num">4</span> &gt; <span class="num">2</span>
+<span class="num">4</span> = <span class="num">2</span>
+<span class="num">4</span> &gt; <span class="num">2</span> <span class="kw">and</span> <span class="num">3</span> = <span class="num">3</span>
+~(<span class="num">4</span> = <span class="num">2</span>)</code></pre>
+<pre class="text"><code>2
+1
+1
+0
+1
+1</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>Read the output in order: 7 divided by 3 gives 2 (integer division), its remainder is 1, 4 &gt; 2 is true (1), 4 = 2 is false (0), both comparisons joined by and are true (1), and negating the false equality gives 1.</p></aside>
+<p>Division truncates toward zero. Overflow, division by zero and
+arithmetic with incompatible values ordinarily produce null. Ordinary
+Hat expressions do not support unary minus or !=; use 0 - n or ~(a
+= b). Checked state bounds accept signed integer literals.</p>
+<p>Hat stops as soon as it knows the answer. If the first half of <code>and</code> is false, the whole answer is false. If the first half of <code>or</code> is true, the whole answer is true. See whether either instruction to change <code>touched</code> gets a chance to run.</p>
+
+<!-- run -->
+
+<pre class="hat-source"><code class="language-hat"><span class="kw">let</span> touched <span class="num">0</span>
+<span class="num">0</span> <span class="kw">and</span> (<span class="kw">set</span> touched <span class="num">1</span>)
+<span class="num">1</span> <span class="kw">or</span> (<span class="kw">set</span> touched <span class="num">2</span>)
+touched</code></pre>
+<pre class="text"><code>0
+1
+0</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>The left side of and is 0, so its right side is skipped and the result is 0. The left side of or is 1, so that right side is skipped too and the result is 1. Neither set runs: touched remains 0.</p></aside>
+<h3 id="tuples">Tuples</h3>
+<p>A <strong>tuple</strong> keeps several values together in order. The dot in <code>point.0</code> asks for the first value. Counting starts at zero. Put a calculation or name in parentheses after the dot to choose a position while the program runs. Use <code>in</code> to ask whether a value occurs anywhere in the tuple.</p>
+<!-- run -->
+
+<pre class="hat-source"><code class="language-hat"><span class="kw">let</span> point (<span class="num">4</span>,<span class="num">9</span>)
+<span class="kw">let</span> i <span class="num">1</span>
+point.<span class="num">0</span>
+point.(i)
+(<span class="num">1</span>,(<span class="num">2</span>,<span class="num">3</span>)).<span class="num">1</span>.<span class="num">0</span>
+<span class="num">7</span> <span class="kw">in</span> (<span class="num">3</span>,<span class="num">7</span>,<span class="num">9</span>)
+<span class="num">8</span> <span class="kw">in</span> (<span class="num">3</span>,<span class="num">7</span>,<span class="num">9</span>)</code></pre>
+<pre class="text"><code>4
+9
+2
+1
+0</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>Point has 4 at position 0 and 9 at position 1. Since i is 1, point.(i) reads 9. The nested tuple&#x27;s second element is (2,3), whose first element is 2. Seven is a member of (3,7,9), so the next output is 1; eight is not, so the last is 0.</p></aside>
+<p>A parenthesised single expression such as (4) is grouping. A named
+tuple can have a single labelled field. Out-of-range positions and
+missing fields yield null. Negative indexes do not wrap around.</p>
+<p>Tuples compare structurally. Labels and their order matter. Scopes
+compare by value identity rather than by comparing instructions.</p>
+<!-- run -->
+
+<pre class="hat-source"><code class="language-hat">(hp:<span class="num">12</span>, block:<span class="num">3</span>) = (hp:<span class="num">12</span>, block:<span class="num">3</span>)
+(hp:<span class="num">12</span>, block:<span class="num">3</span>) = (block:<span class="num">3</span>, hp:<span class="num">12</span>)
+(hp:<span class="num">12</span>, block:<span class="num">3</span>) = (<span class="num">12</span>,<span class="num">3</span>)
+<span class="string">&quot;Hi&quot;</span></code></pre>
+<pre class="text"><code>1
+0
+0
+(72,105)</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>The first two records are identical, yielding 1. Reordering their labels changes the record, yielding 0. Removing the labels also changes the record, yielding 0. Finally, the text Hi is represented by character codes 72 and 105.</p></aside>
+<p>Text currently supports printable ASCII and escaped quote/backslash.
+It has no separate general-purpose string API.</p>
+<h3 id="null-is-not-an-exception">Why did nothing print?</h3>
+<p>Try writing <code>grian</code> instead of <code>grain</code>. Hat looks for that exact name. If it can’t find it, the result is <strong>null</strong>. A line that produces only null prints nothing. Inside a tuple you’ll see an underscore in its place. If a test unexpectedly comes out false, check the spelling first.</p>
+<h2 id="3-names-and-execution"><a class="top" href="#contents">Contents ↑</a>3. Save instructions and run them</h2>
+<h3 id="scopes-as-values">Make a counter</h3>
+<p>Suppose you want to count people coming through a door. Put the instruction to add one between square brackets and give it a name. Hat calls this group of instructions a <strong>scope</strong>. Writing it down saves it. Each <code>do increment</code> runs it once and gives back the last result.</p>
+<!-- run -->
+
+<pre class="hat-source"><code class="language-hat"><span class="kw">let</span> count <span class="num">0</span>
+<span class="kw">let</span> increment [
+    <span class="kw">set</span> count count + <span class="num">1</span>
+]
+count
+<span class="kw">do</span> increment
+<span class="kw">do</span> increment
+count</code></pre>
+<pre class="text"><code>0
+1
+2
+2</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>Declaring increment stores its instructions without running them, so count is initially 0. Each do executes its set and returns the new count, producing 1 and then 2. The final count remains 2.</p></aside>
+<h3 id="let-and-set">Which name changes?</h3>
+<p>Each time you run a scope, it gets a fresh place to keep its own names. These are its <strong>local</strong> names. Together with the names it can see outside, they make up its <strong>environment</strong>.</p>
+<p><code>let</code> creates a name here. Repeating it here replaces the value with a warning. <code>set</code> looks here first, then works outwards until it finds the name. If it finds nothing, nothing changes. In the following example the first <code>do</code> makes its own <code>x</code>. The second borrows yours.</p>
+<!-- run -->
+
+<pre class="hat-source"><code class="language-hat"><span class="kw">let</span> x <span class="num">10</span>
+<span class="kw">do</span> [
+    <span class="kw">let</span> x <span class="num">20</span>
+    <span class="kw">set</span> x x + <span class="num">1</span>
+    x
+]
+x
+<span class="kw">do</span> [
+    <span class="kw">set</span> x x + <span class="num">1</span>
+]
+x</code></pre>
+<pre class="text"><code>21
+10
+11
+11</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>The outer x starts at 10. The first do creates another x at 20, adds one, and returns 21. That local x disappears, so the next read prints 10. The second do creates no local x: it changes the outer x to 11 and returns 11. The final read is also 11.</p></aside>
+<h3 id="dynamic-scope">Dynamic scope</h3>
+<p>When you save instructions, which names will they see later? Hat looks up names where you <em>run</em> the instructions. This is called <strong>dynamic scope</strong>. Here <code>hp</code> means health points. Which of the two health scores will lose two points?</p>
+
+<!-- run -->
+
+<pre class="hat-source"><code class="language-hat"><span class="kw">let</span> hp <span class="num">12</span>
+<span class="kw">let</span> hurt [
+    <span class="kw">set</span> hp hp - <span class="num">2</span>
+]
+<span class="kw">do</span> [
+    <span class="kw">let</span> hp <span class="num">5</span>
+    <span class="kw">do</span> hurt
+]
+hp</code></pre>
+<pre class="text"><code>3
+12</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>Hurt subtracts two from whichever hp is visible when it runs. The caller of hurt has a local hp of 5, so the result is 3. The outer hp was never touched and still prints 12.</p></aside>
+<p>Try removing <code>let hp 5</code>. Now <code>hurt</code> finds the outer twelve. Both printed values will be ten.</p>
+<h3 id="ambient-execution">Optional shortcut · Running brackets automatically</h3><p>For now you can use <code>do</code> every time. If you see <code>don</code> in someone else’s program, it switches on automatic execution for new bracketed scopes. Hat calls this ambient execution.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Form</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>don</td>
+<td>Newly encountered ordinary scope literals execute automatically</td>
+</tr>
+<tr class="even">
+<td>doff</td>
+<td>Scope literals remain inert</td>
+</tr>
+<tr class="odd">
+<td>dont [ ... ]</td>
+<td>Construct an inert scope even under don</td>
+</tr>
+<tr class="even">
+<td>do expression</td>
+<td>Explicitly execute the resulting scope</td>
+</tr>
+</tbody>
+</table>
+<!-- run -->
+
+<pre class="hat-source"><code class="language-hat"><span class="kw">don</span>
+[<span class="num">10</span>]
+<span class="kw">let</span> saved <span class="kw">dont</span> [<span class="num">20</span>]
+<span class="kw">do</span> saved
+<span class="kw">do</span> [<span class="num">30</span>]
+<span class="kw">doff</span>
+<span class="kw">let</span> ordinary [<span class="num">40</span>]
+<span class="kw">do</span> ordinary</code></pre>
+<pre class="text"><code>10
+20
+30
+40</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>Don makes the literal [10] execute, printing 10. Dont prevents [20] from executing until do saved is called, which prints 20. Explicit do executes [30] once. After doff, [40] is stored inertly and runs only when do ordinary is reached, printing 40.</p></aside>
+<p>Explicit execution takes precedence over ambient execution, including
+when selecting a scope from a computed operand. A name holding a stored
+scope remains inert until explicitly executed. Ambient mode changes made
+inside an ordinary scope execution do not replace the caller's setting
+after it ends.</p>
+<p>Prefer explicit do when ambient behaviour would make the reader guess
+which instructions are running.</p>
+<h2 id="4-branching-and-gates"><a class="top" href="#contents">Contents ↑</a>4. Choose a path or stop early</h2>
+<h3 id="if--decide-once">Feed everyone if there’s enough</h3><p>Each person needs one sack. <code>folk</code> counts the people. Hat reads <code>&gt;=</code> as “at least”. If the answer is yes, it runs the first block. Otherwise it runs the block after <code>else</code>.</p>
+
+<!-- run -->
+
+<pre class="hat-source"><code class="language-hat"><span class="kw">let</span> grain <span class="num">4</span>
+<span class="kw">let</span> folk <span class="num">5</span>
+<span class="kw">if</span> grain &gt;= folk [
+    <span class="kw">set</span> grain grain - folk
+    <span class="num">1</span>
+] <span class="kw">else</span> [
+    <span class="num">0</span>
+]
+grain</code></pre>
+<pre class="text"><code>0
+4</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>Four grain is not enough for five people. The condition is false, so only the else branch runs and returns 0. The subtraction is never executed; reading grain afterwards prints 4.</p></aside>
+<p>If evaluates its condition once, then executes exactly one selected
+branch, if any. A false condition without an else gives null. Branches
+provide local name frames. Their results are expression values.</p>
+<h3 id="ret--finish-an-execution">Ret — finish an execution</h3>
+<p>Ret ends the current executable scope and yields its argument. It
+does not terminate every enclosing scope.</p>
+<!-- run -->
+
+<pre class="hat-source"><code class="language-hat"><span class="kw">let</span> inner [
+    <span class="kw">ret</span> <span class="num">7</span>
+    <span class="num">99</span>
+]
+<span class="kw">do</span> [
+    <span class="kw">let</span> n <span class="kw">do</span> inner
+    n + <span class="num">1</span>
+]</code></pre>
+<pre class="text"><code>8</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>Do inner reaches ret 7, so it returns immediately without evaluating 99. The outer scope stores the returned 7 in n, adds one, and prints its final result: 8.</p></aside>
+<p>Look for the nearest <code>do</code> around a <code>ret</code>. The brackets of an <code>if</code> choose a path. A second <code>do</code> gives the return somewhere nearer to go.</p>
+<!-- run -->
+
+<pre class="hat-source"><code class="language-hat"><span class="kw">do</span> [
+    <span class="kw">if</span> <span class="num">1</span> [<span class="kw">ret</span> <span class="num">7</span>]
+    <span class="num">99</span>
+]
+<span class="kw">do</span> [
+    <span class="kw">do</span> [<span class="kw">ret</span> <span class="num">7</span>]
+    <span class="num">99</span>
+]</code></pre>
+<pre class="text"><code>7
+99</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>The first if is inside the outer execution, so ret 7 exits that execution before it reaches 99. In the second example, ret 7 exits only the inner do. The outer do continues to 99, which becomes its result.</p></aside>
+<h3 id="assert--establish-a-gate">Assert — establish a gate</h3>
+<p>Assert evaluates a condition. If true, execution continues; if false,
+the surrounding scope exits with null.</p>
+<!-- run -->
+
+<pre class="hat-source"><code class="language-hat"><span class="kw">let</span> grain <span class="num">4</span>
+<span class="kw">let</span> cost <span class="num">5</span>
+<span class="kw">let</span> buy [
+    <span class="kw">assert</span> grain &gt;= cost
+    <span class="kw">set</span> grain grain - cost
+    grain
+]
+<span class="kw">do</span> buy
+grain
+<span class="kw">set</span> cost <span class="num">3</span>
+<span class="kw">do</span> buy
+grain</code></pre>
+<pre class="text"><code>4
+1
+1</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>The first purchase asks whether 4 is at least 5. It is not, so the assertion exits with null before the subtraction. The next read prints 4. Cost changes to 3; the second purchase now subtracts it, returns 1, and the final read prints 1 again.</p></aside>
+<p>The first purchase is refused. Grain remains four. The second
+purchase succeeds and returns one.</p>
+<p><strong>Stopping leaves earlier changes in place.</strong> Watch what happens when we change <code>x</code> before checking the condition.</p>
+
+<!-- run -->
+
+<pre class="hat-source"><code class="language-hat"><span class="kw">let</span> x <span class="num">10</span>
+<span class="kw">do</span> [
+    <span class="kw">set</span> x <span class="num">11</span>
+    <span class="kw">assert</span> <span class="num">0</span>
+    <span class="kw">set</span> x <span class="num">12</span>
+]
+x</code></pre>
+<pre class="text"><code>11</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>X starts at 10, then the first set changes it to 11. Assert 0 exits the scope before the final set can run. The failed assertion does not reverse the first write, so the final read prints 11.</p></aside>
+<p>Place admission checks before irreversible writes, or evaluate on an
+isolated copy. At the outermost source level a return or failed
+assertion is an error because no surrounding executable scope exists to
+receive it.</p>
+<h2 id="5-squares"><a class="top" href="#contents">Contents ↑</a>5. Squares</h2>
+<p>What if the first decision changes the answer to the next question? Hat gives you a <strong>square</strong>, written <code>? [ ... ]</code>. Read <code>1 : set x 2</code> as “if the current value is one, change it to two”. Each line like this is called an <strong>arm</strong>. Hat reads <code>x</code> again before trying the next arm.</p>
+
+<!-- run -->
+
+<pre class="hat-source"><code class="language-hat"><span class="kw">let</span> x <span class="num">1</span>
+x ? [
+    <span class="num">1</span> : <span class="kw">set</span> x <span class="num">2</span>
+    <span class="num">2</span> : <span class="kw">set</span> x <span class="num">3</span>
+]
+x</code></pre>
+<pre class="text"><code>3
+3</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>The first arm sees x = 1, matches, and sets x to 2. The square reads x again; the second arm now matches 2 and sets x to 3. Three is both the last arm&#x27;s result and the final value of x, so it is printed twice.</p></aside>
+<p>The first arm changes x to two. The second arm sees the new x and
+changes it to three. The square yields the last matching arm's
+result.</p>
+<p>Contrast this with ordinary branching:</p>
+<!-- run -->
+
+<pre class="hat-source"><code class="language-hat"><span class="kw">let</span> x <span class="num">1</span>
+<span class="kw">if</span> x = <span class="num">1</span> [<span class="kw">set</span> x <span class="num">2</span>] <span class="kw">else</span> [<span class="kw">set</span> x <span class="num">3</span>]
+x</code></pre>
+<pre class="text"><code>2
+2</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>The if sees x = 1 and chooses its first branch, changing x to 2. It does not reconsider its decision, so the else branch never runs. The branch returns 2 and the final read prints 2 again.</p></aside>
+<h3 id="pattern-grammar">Pattern grammar</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Pattern</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td>Match the value 3</td>
+</tr>
+<tr class="even">
+<td>&lt;3</td>
+<td>Match a numeric value below 3</td>
+</tr>
+<tr class="odd">
+<td>*</td>
+<td>Match anything</td>
+</tr>
+<tr class="even">
+<td>(1,*)</td>
+<td>Match two slots in order</td>
+</tr>
+<tr class="odd">
+<td>(&lt;3)</td>
+<td>Broadcast the one-slot test across every tuple slot</td>
+</tr>
+<tr class="even">
+<td>Other expression</td>
+<td>Evaluate and compare its value to the slot</td>
+</tr>
+<tr><td><code>@ it &gt; 3</code></td><td>Match when the condition is true for this slot</td></tr>
+</tbody>
+</table>
+<p>Usually you write one test for each item. A single test in parentheses applies to every item. For example, <code>(&lt;4)</code> asks whether every number is below four. Hat checks from left to right and stops at the first failure.</p>
+<!-- run -->
+
+<pre class="hat-source"><code class="language-hat">(<span class="num">2</span>,<span class="num">3</span>) ? [
+    (<span class="num">2</span>,*) : <span class="num">7</span>
+    (&lt;<span class="num">4</span>) : <span class="num">9</span>
+]</code></pre>
+<pre class="text"><code>9</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>The tuple&#x27;s first slot is 2, and the wildcard accepts the second slot, so the first arm matches and yields 7. The next arm tests both slots against the broadcast pattern &lt;4: both 2 and 3 pass. Its result 9 replaces the earlier square result, so only 9 is printed.</p></aside>
+<p>Both arms match; the last one wins. A wildcard is not an else branch:
+it can match even after previous arms succeeded.</p>
+<h3 id="it--the-value-at-the-matching-boundary">What does <code>it</code> remember?</h3><p>While testing items, <code>it</code> is the item under inspection. When the action begins, <code>it</code> means the whole input as it was when this arm began. You can change <code>x</code> and still read its previous value.</p>
+<!-- run -->
+
+<pre class="hat-source"><code class="language-hat"><span class="kw">let</span> x <span class="num">1</span>
+x ? [
+    <span class="num">1</span> : <span class="kw">do</span> [
+        <span class="kw">set</span> x <span class="num">2</span>
+        <span class="kw">it</span>
+    ]
+    <span class="num">2</span> : <span class="kw">it</span> + <span class="num">10</span>
+]</code></pre>
+<pre class="text"><code>12</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>The first arm captures it = 1 before setting x to 2. Its final it expression is still 1. The second arm reads x again, captures it = 2, and returns 2 + 10. Only the last arm&#x27;s result, 12, is printed.</p></aside>
+<p>The first arm's it remains one. The next arm receives a fresh it of
+two.</p>
+<h3 id="condition-patterns">Does the value match, or is the condition true?</h3>
+<p>Suppose you want the alarm to sound when the first reading is 3 and half the second reading is 3. Put <code>@</code> before the question you want Hat to answer.</p>
+<pre class="hat-source"><code class="language-hat">let alarm 0
+(3,6) ? [
+    (3, it / 2 = 3) : set alarm 1
+]
+alarm
+(3,6) ? [
+    (3, @ it / 2 = 3) : set alarm 1
+]
+alarm</code></pre>
+<pre class="text"><code>0
+1
+1</code></pre>
+<aside class="walkthrough"><strong>Why three lines?</strong><p>Both tests calculate <code>6 / 2 = 3</code>, which gives 1. The first pattern compares 1 with the reading 6 and misses. The first read of <code>alarm</code> prints 0. The <code>@</code> pattern accepts 1 as true, so the square prints the result of the assignment, 1. The last read confirms that the alarm is on.</p></aside>
+<p>Zero and null fail a condition. Other values pass. A single condition such as <code>(@ it % 2 = 0)</code> tests every slot for evenness. Inside the action, <code>it</code> still means the whole input captured for that arm. Checked laws and restricted modules support scalar conditions subject to their usual expression rules.</p>
+<h3 id="trace">Watch a square run</h3>
+<p>A submarine has low oxygen and is too deep. The first arm changes both readings before it calculates an alarm code. Which readings does the addition use?</p>
+<pre class="hat-source" data-example="submarine.hat"><code class="language-hat">let oxygen 8
+let depth 120
+let alarm 0
+
+let inspect [
+    (oxygen, depth) ? [
+        (@ it &lt; 10, *) : do [
+            set oxygen 20
+            set depth 50
+            set alarm it.0 + it.1
+        ]
+        (*, @ it &gt; 100) : set alarm 99
+    ]
+    (oxygen, depth, alarm)
+]
+do inspect</code></pre>
+<pre class="text"><code>(20,50,128)</code></pre>
+<aside class="walkthrough"><strong>Where did 128 come from?</strong><p>In the first test, <code>it</code> means the oxygen reading, 8. The comparison returns 1, so the test passes. The star accepts any depth. The action gets the pair captured when this arm began. Even after both writes, <code>it.0 + it.1</code> still adds 8 and 120. The second arm reads the instruments again. At depth 50 its test fails, leaving the alarm at 128.</p></aside>
+<p>From the Hat folder, run this in PowerShell to see the decisions as they happen.</p>
+<pre class="text"><code>.\hat.exe --trace examples/submarine.hat</code></pre>
+<p>Look for these lines in the trace. The arrow shows the old and new values of a binding.</p>
+<pre class="text"><code>    matched, action it = (8,120)
+    set oxygen  8 -&gt; 20
+    set depth  120 -&gt; 50
+    set alarm  0 -&gt; 128
+  Arm 2
+    input = (20,50)</code></pre>
+<p>Add <code>2&gt; trace.txt</code> to save the trace and any diagnostics in a file. The program result still prints on screen.</p>
+<details><summary id="execution-rules">A closer look at matching and early returns</summary><p>For each arm, in order, Hat follows these steps.</p>
+
+<ol type="1">
+<li>Evaluate the input exactly once; do not freeze it for the entire
+square.</li>
+<li>Treat a scalar as one slot or a tuple as its ordered slots.</li>
+<li>Match patterns using the arm's input snapshot.</li>
+<li>If matching succeeds, establish an arm-local environment and execute
+its body.</li>
+<li>Save the result and continue.</li>
+</ol>
+<p>No match yields null. Otherwise the result is the last matching body
+result. Input and expression patterns can themselves mutate state; a
+failed match does not roll those mutations back. Returns encountered
+while evaluating the input are treated as matchable values; returns in
+expression patterns become matching truth values. Returns in an arm body
+can leave the enclosing scope, unless caught by a nested executable
+scope.</p>
+<p>The sensible default is to keep questions and patterns simple,
+placing deliberate mutation inside arm bodies.</p>
+</details><h3 id="a-small-law-with-a-real-consequence">Who gets to the store first?</h3><p>Five people need dinner. Four meals are ready and two more sit in storage. In the first arm someone steals a meal, raising the village’s alarm. In the second arm the village offers one freely. Both arms ask the same question. Are we still short?</p>
+
+<!-- run -->
+
+<pre class="hat-source"><code class="language-hat"><span class="kw">let</span> folk <span class="num">5</span>
+<span class="kw">let</span> grain <span class="num">4</span>
+<span class="kw">let</span> store <span class="num">2</span>
+<span class="kw">let</span> alarm <span class="num">0</span>
+grain &lt; folk ? [
+    <span class="num">1</span> : <span class="kw">if</span> store &gt; <span class="num">0</span> [
+        <span class="kw">set</span> grain grain + <span class="num">1</span>
+        <span class="kw">set</span> store store - <span class="num">1</span>
+        <span class="kw">set</span> alarm alarm + <span class="num">2</span>
+    ]
+    <span class="num">1</span> : <span class="kw">if</span> store &gt; <span class="num">0</span> [
+        <span class="kw">set</span> grain grain + <span class="num">1</span>
+        <span class="kw">set</span> store store - <span class="num">1</span>
+    ]
+]
+(grain, store, alarm)</code></pre>
+<pre class="text"><code>2
+(5,1,2)</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>The first arm sees four meals for five people. It adds one grain, removes one from the store, and raises alarm to 2. That last set returns 2, which is the first printed value. Since grain is now 5, the second arm no longer matches. The final tuple shows five grain, one in storage, and alarm two.</p></aside>
+<p><strong>Try swapping the two arms.</strong> Move each whole block, including its <code>1 :</code>. The village still ends up with five meals and one in storage. This time the alarm stays at zero.</p>
+<h2 id="6-hatboxes"><a class="top" href="#contents">Contents ↑</a>6. Hatboxes</h2>
+<p>What if you want to see the cost of a purchase before committing to it? A <strong>hatbox</strong> is a private workspace. In <code>let grain grain</code> the first name is the one you’ll use inside the box. The second tells Hat which value to bring in from outside.</p>
+<!-- run -->
+
+<pre class="hat-source"><code class="language-hat"><span class="kw">let</span> grain <span class="num">10</span>
+<span class="kw">let</span> future <span class="kw">hatbox</span> (<span class="kw">let</span> grain grain) [
+    <span class="kw">set</span> grain grain - <span class="num">3</span>
+    grain
+]
+grain
+future</code></pre>
+<pre class="text"><code>10
+7</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>The hatbox imports grain = 10, subtracts three locally, and returns 7 into future. The original grain is unaffected, so the two reads print 10 and 7.</p></aside>
+<p>The caller has ten grain. The hypothetical future has seven.</p>
+<p>Execution has three phases:</p>
+<ol type="1">
+<li>Evaluate all input expressions in the outer environment, in
+order.</li>
+<li>Create an independent root frame, with the supplied bindings and
+ambient execution disabled.</li>
+<li>Execute the body, return its final or early return value, and
+destroy its environment.</li>
+</ol>
+<!-- run -->
+
+<pre class="hat-source"><code class="language-hat"><span class="kw">let</span> x <span class="num">9</span>
+<span class="kw">hatbox</span> (<span class="kw">let</span> x <span class="num">1</span>, <span class="kw">let</span> y x) [
+    (x,y)
+]</code></pre>
+<pre class="text"><code>(1,9)</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>Both input expressions run outside the new box. The first supplies the constant 1 for the new x; the second reads the outer x, which is still 9, for y. The box therefore returns (1,9).</p></aside>
+<p>The y input reads the outer x, not the new local x. The new
+environment does not exist yet.</p>
+<p>Isolation applies to the box's body; arbitrary side effects made
+while evaluating its input expressions happen outside it. A scope
+brought into the box cannot follow a missing name back to the original
+world, because the box has no parent.</p>
+<p>Treat a hatbox like a proposal for a future. If you want to accept
+that future, apply the returned value explicitly.</p>
+<h2 id="7-records-and-portable-behaviour"><a class="top" href="#contents">Contents ↑</a>7. Records and portable
+behaviour</h2>
+<p>A <strong>record</strong> is a tuple whose positions have names. The enemy below has twelve health points (<code>hp</code>) and enough armour to absorb three points of damage (<code>block</code>). Each named part is called a field.</p>
+
+<!-- run -->
+
+<pre class="hat-source"><code class="language-hat"><span class="kw">let</span> enemy (hp:<span class="num">12</span>, block:<span class="num">3</span>)
+enemy.hp
+enemy.<span class="num">1</span></code></pre>
+<pre class="text"><code>12
+3</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>The record labels its first field hp and second field block. Reading enemy.hp returns 12. Reading position 1, the second field, returns 3.</p></aside>
+<p>Try a five-point strike on a copy. <code>unpack enemy</code> makes <code>hp</code> and <code>block</code> available as local names. The strike spends armour first. <code>pack enemy</code> gathers the changed values into a new record with the same field names.</p>
+<!-- run -->
+
+<pre class="hat-source"><code class="language-hat"><span class="kw">let</span> enemy (hp:<span class="num">12</span>, block:<span class="num">3</span>)
+
+<span class="kw">let</span> strike [
+    <span class="kw">let</span> absorbed <span class="kw">if</span> block &lt; damage [block] <span class="kw">else</span> [damage]
+    <span class="kw">set</span> block block - absorbed
+    <span class="kw">set</span> hp hp - (damage - absorbed)
+]
+
+<span class="kw">let</span> future <span class="kw">hatbox</span> (<span class="kw">unpack</span> enemy, <span class="kw">let</span> effect strike, <span class="kw">let</span> damage <span class="num">5</span>) [
+    <span class="kw">do</span> effect
+    <span class="kw">pack</span> enemy
+]
+
+enemy
+future
+future.hp</code></pre>
+<pre class="text"><code>(hp:12,block:3)
+(hp:10,block:0)
+10</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>The box unpacks hp = 12 and block = 3, and supplies damage = 5. Strike absorbs three damage with block, leaving block at 0, then subtracts the remaining two from hp, leaving 10. Pack rebuilds the record. The original record prints unchanged, the future prints with its new values, and future.hp prints 10.</p></aside>
+<p>The strike finds its inputs in the box's environment. Block absorbs
+three damage. Health absorbs the remaining two.</p>
+<p>Unpack is currently a hatbox input form. It imports a named tuple,
+preserves it as a template and binds its fields. Pack copies the
+template's labels in order and gathers their current visible values into
+a named tuple. Scratch bindings such as damage stay behind. If no fields
+changed, Hat can reuse the original record. A missing binding rejects a
+pack inside a hatbox. Outside the box it gives null.</p>
+<h3 id="multiple-records">Multiple records</h3>
+<p>Unpacking two records with overlapping field names causes a
+collision. The interpreter rejects duplicate input bindings before
+executing the body. One ordinary approach is to unpack the changing
+record and use qualified reads for another record.</p>
+<!-- run -->
+
+<pre class="hat-source"><code class="language-hat"><span class="kw">let</span> attacker (hp:<span class="num">10</span>, damage:<span class="num">4</span>)
+<span class="kw">let</span> defender (hp:<span class="num">8</span>, block:<span class="num">2</span>)
+<span class="kw">let</span> future <span class="kw">hatbox</span> (<span class="kw">unpack</span> defender, <span class="kw">let</span> attacker attacker) [
+    <span class="kw">let</span> absorbed <span class="kw">if</span> block &lt; attacker.damage [block] <span class="kw">else</span> [attacker.damage]
+    <span class="kw">set</span> hp hp - (attacker.damage - absorbed)
+    <span class="kw">set</span> block block - absorbed
+    <span class="kw">pack</span> defender
+]
+future</code></pre>
+<pre class="text"><code>(hp:6,block:0)</code></pre>
+<aside class="walkthrough"><strong>How the result is produced</strong><p>The defender&#x27;s local hp starts at 8 and block at 2. The imported attacker supplies four damage. Two is absorbed, leaving two to reduce hp to 6 and block to 0. Pack returns the changed defender record without changing the original attacker or defender.</p></aside>
+<p>Identical values do not identify distinct physical things. If two
+otherwise identical swords need different histories, represent their
+identities explicitly, for example (id:1,kind:4) and (id:2,kind:4).</p>
+<h3 id="working-with-a-crew">Giving each worker a turn</h3>
+<p>Two workers reach one crystal. Who carries it home? Give the workers a place in a tuple and let the order decide. First, try changing one worker’s cargo.</p>
+<!-- run -->
+<pre class="hat-source"><code class="language-hat">let crew ((id:1, cargo:0), (id:2, cargo:0))
+let morning crew
+set crew.0.cargo 1
+(morning.0.cargo, crew.0.cargo, crew.1.cargo)</code></pre>
+<pre class="text"><code>(0,1,0)</code></pre>
+<aside class="walkthrough"><strong>Reading the dots</strong><p>Start at <code>crew</code>. Position zero takes you to the first worker. The next dot selects that worker’s cargo. Hat builds a replacement crew and stores it under the same name. The morning snapshot still shows empty hands.</p></aside>
+<p>Every step must already exist. Outside a hatbox, a missing field or out-of-range position gives null and skips the value on the right. A computed position such as <code>crew.(i)</code> evaluates its index once. If the right side changes another field, that change survives. The final write checks the path again.</p>
+<h3 id="rejected-proposal">What happens when a write fails?</h3>
+<p>Imagine accepting a delivery and putting it on a shelf. These changes belong together. Run this file. It deliberately asks for a shelf that does not exist.</p>
+<pre class="hat-source" data-box-reject="invalid write path"><code class="language-hat">let shop (received:0, shelves:(0,0))
+set shop hatbox (unpack shop) [
+    set received 1
+    set shelves.2 7
+    pack shop
+]
+shop</code></pre>
+<pre class="text"><code>(received:0,shelves:(0,0))</code></pre>
+<aside class="walkthrough"><strong>Where did the delivery go?</strong><p>The shelves are numbered zero and one. The write to position two rejects the box. The outer <code>set shop</code> never runs. The command line reports <code>hatbox rejected: invalid write path</code>, continues with the next top-level statement and exits with status 1. Change <code>.2</code> to <code>.1</code> to accept the delivery.</p></aside>
+<p>Inside a box a failed <code>assert</code>, invalid field or position, missing assignment target, null value assigned with <code>set</code>, invalid pack or undefined binary calculation also rejects the proposal. A rejection passes through helper calls and nested boxes. A normal <code>ret</code> still exits just one scope. Inputs run in the caller before isolation begins. Their effects and any earlier changes outside the box survive.</p>
+<h3 id="call-inputs">Giving a rule named inputs</h3>
+<p>Now give the same instructions to either worker. <code>with</code> takes a record. Its labels become local names for this call.</p>
+<!-- run -->
+<pre class="hat-source"><code class="language-hat">let worker (id:1, cargo:0)
+let load [
+    set actor.cargo actor.cargo + amount
+    actor
+]
+let loaded do load with (actor:worker, amount:1)
+(worker.cargo, loaded.cargo)</code></pre>
+<pre class="text"><code>(0,1)</code></pre>
+<aside class="walkthrough"><strong>Where the change goes</strong><p>Hat evaluates the inputs in the caller first. Inside <code>load</code>, <code>actor</code> starts with the value of <code>worker</code>. The final line returns the changed actor. The caller saves it as <code>loaded</code>. Other names still reach out into the caller. Use a hatbox when you need isolation.</p></aside>
+<p>Put the pieces together. <code>len(crew)</code> counts positions. <code>each</code> gives <code>i</code> the positions in order, starting at zero.</p>
+<!-- run -->
+<pre class="hat-source"><code class="language-hat">let crew ((id:1, cargo:0), (id:2, cargo:0))
+let left 1
+let load [set actor.cargo 1; actor]
+let shift [
+    each i in crew [
+        if left &gt; 0 [
+            set crew.(i) do load with (actor:crew.(i))
+            set left left - 1
+        ]
+    ]
+    (len(crew), crew, left)
+]
+do shift</code></pre>
+<pre class="text"><code>(2,((id:1,cargo:1),(id:2,cargo:0)),0)</code></pre>
+<aside class="walkthrough"><strong>Who got the crystal?</strong><p>Worker one takes it. By the time worker two looks, <code>left</code> is zero. Swap the two records and run it again. Worker two now gets the crystal. Add a third record and the same rule visits all three.</p></aside>
+<p>Hat counts once at the start. Replacing the crew during a turn leaves the scheduled positions unchanged. Each turn gets fresh local names and sees earlier writes. The loop returns the last turn’s result, or null for no turns. A <code>ret</code> or failed <code>assert</code> exits the enclosing scope. Try <code>.\hat.exe examples/relay.hat</code> to follow three miners all the way home.</p>
+<h3 id="band">Visit just part of a tuple</h3>
+<p>Imagine a small display with eight rows. Paint three of them, starting at position two. The display data lives inside a record named <code>render</code>, which lives inside <code>state</code>. Follow the dots to reach the row counts. Parentheses around <code>row</code> ask Hat to use its current value as a position.</p>
+<pre class="hat-source" data-example="band.hat" ><code class="language-hat"># A window may end exactly at the edge. The index is an absolute row.
+let state (render:(scan:fill(8,0),used:0))
+let earlier state
+let paint [
+    let start 2
+    let amount 3
+    each row in band(state.render.scan,start,amount) [
+        set state.render.scan.(row) row + 1
+        set amount 0
+    ]
+    state.render.scan
+]
+do paint
+earlier.render.scan</code></pre>
+<pre class="text"><code>(0,0,3,4,5,0,0,0)
+(0,0,0,0,0,0,0,0)</code></pre>
+<aside class="walkthrough"><strong>Why three rows?</strong><p>The third argument is a count. Hat reads the tuple, start and count once, from left to right. Changing <code>amount</code> on the first turn leaves the remaining turns scheduled. The index takes the original positions 2, 3 and 4. Adding one gives the colours 3, 4 and 5. The earlier snapshot keeps all eight zeroes.</p></aside>
+<p>Use <code>band</code> immediately after <code>each name in</code>. The index is read-only. The body sees live writes. A band supplies positions and never creates a separate slice. Replacing the backing tuple leaves the schedule intact. Later reads and writes follow ordinary indexing rules on the replacement.</p>
+<p>Hat checks the entire range before the first turn. A start of eight and count of zero fits this example and gives null. Starting at eight with a count of one fails. Negative starts or lengths, named records and nonnumeric bounds also fail. Inside a hatbox this rejects the proposal. Outside a hatbox, earlier effects can still be visible.</p>
+<h3 id="making-room">Making room for a crew</h3>
+<p>Suppose you learn the size of the crew only when the boat arrives. <code>fill(count, value)</code> makes a tuple with that many positions. Each starts with the same value.</p>
+<pre class="hat-source"><code class="language-hat">let count 3
+let crew fill(count, (cargo:0))
+let morning crew
+set crew.1.cargo 2
+(morning, crew)</code></pre>
+<pre class="text"><code>(((cargo:0),(cargo:0),(cargo:0)),((cargo:0),(cargo:2),(cargo:0)))</code></pre>
+<aside class="walkthrough"><strong>Why only one loaded worker?</strong><p>Hat can share the starting record internally. A write to one position leaves the other two alone. Even the middle worker is still empty-handed in the morning snapshot.</p></aside>
+<p>Both arguments run once, left to right. Filling three places with a die roll gives three copies of one roll. To do something separately for each position, use <code>each</code>. When all you need is a number of turns, use <code>below</code>.</p>
+<pre class="hat-source"><code class="language-hat">let days 3
+let supplies 10
+let journey [
+    each turn below days [
+        assert supplies &gt;= 2
+        set supplies supplies - 2
+    ]
+]
+do journey</code></pre>
+<pre class="text"><code>4</code></pre>
+<aside class="walkthrough"><strong>Count the turns</strong><p>Hat reads <code>days</code> once. The local name <code>turn</code> takes the values 0, 1 and 2. The last subtraction leaves four supplies. A failed assertion would stop the journey. It would leave earlier writes in place. Use a hatbox when the whole journey must succeed before you adopt the result.</p></aside>
+<h3 id="flipping-bits">Flipping individual bits</h3>
+<p>A number can store several on/off switches. Give them the values 1, 2 and 4. The number 5 means that switches 1 and 4 are on. A <strong>mask</strong> selects switches to inspect or change. Use <code>&amp;</code> (bitwise AND) to see which selected switches are on. Use <code>\</code> (bitwise exclusive OR) to flip the selected switches.</p>
+<pre class="hat-source"><code class="language-hat">let lights 5
+let mask 3
+let changed lights \ mask
+(lights &amp; mask, changed, changed \ mask)</code></pre>
+<pre class="text"><code>(1,6,5)</code></pre>
+<aside class="walkthrough"><strong>Flip twice</strong><p>Three selects switches 1 and 2. Only switch 1 is on, so the first answer is 1. Flipping the pair turns 1 off and 2 on. Switch 4 stays on, giving 6. Flipping the same pair again restores 5.</p></aside>
+<p>To turn on every selected light, use <code>$</code> (bitwise OR). Any light that was already on stays on.</p>
+<pre class="hat-source"><code class="language-hat">let lights 5
+let mask 3
+set lights lights $ mask
+(lights, lights $ mask, lights &amp; mask = mask)</code></pre>
+<pre class="text"><code>(7,7,1)</code></pre>
+<aside class="walkthrough"><strong>Turn them on twice</strong><p>Switches 1 and 4 start on. The mask selects 1 and 2, so only 2 changes. All three are now on, giving 7. Applying the mask again leaves 7. The last test asks whether all the selected lights are on. The answer is yes.</p></aside>
+<p>To turn off just the selected lights, use <code>!</code> to reverse the mask. This is called the <strong>bitwise complement</strong>.</p>
+<pre class="hat-source"><code class="language-hat">let lights 7
+let mask 3
+set lights lights &amp; !mask
+(lights, !!mask, ~mask)</code></pre>
+<pre class="text"><code>(4,3,0)</code></pre>
+<aside class="walkthrough"><strong>Leave one light on</strong><p>The mask selects 1 and 2. Its complement selects everything except 1 and 2. Only 4 survives the AND. Flipping the mask twice restores 3. Logical NOT (<code>~</code>) asks whether the mask is false, so <code>~3</code> gives zero.</p></aside>
+<p>Hat flips all 31 value bits and keeps the sign bit clear. This makes <code>!0</code> equal to 2147483647. To flip only the low three bits of a three-bit value, use <code>!value &amp; 7</code>.</p>
+<p>Field and position reads run first, then <code>!</code> and <code>~</code>, arithmetic, <code>&amp;</code>, <code>\</code>, <code>$</code> and comparisons. All three binary bitwise operators evaluate both sides. Logical <code>^</code> and <code>and</code> skip the right side when the left side is false. Logical <code>|</code> and <code>or</code> skip it when the left side is true. You can also write <code>bitxor(lights, mask)</code> for <code>lights \ mask</code>.</p>
+<h2 id="8-writing-readable-laws"><a class="top" href="#contents">Contents ↑</a>8. Writing readable laws</h2>
+<p>A rule such as “close the market when alarm reaches four” is often called a <strong>law</strong> in Hat programs. It’s a named set of instructions. These short extracts show ways to make rules easier to read. They assume the surrounding program supplies the names.</p>
+
+<h3 id="do-not-hide-a-condition-inside-arithmetic-without-a-reason">Do
+not hide a condition inside arithmetic without a reason</h3>
+<p>A village measures alarm on a scale from zero to nine. Can you tell what happens when the score reaches thirteen?</p>
+<pre class="hat-source" data-fragment="cap"><code class="language-hat"><span class="kw">set</span> alarm alarm - (alarm &gt; <span class="num">9</span>) * (alarm - <span class="num">9</span>)</code></pre>
+<p>For an ordinary bounded alarm value, its clearer counterpart is:</p>
+<pre class="hat-source" data-fragment="cap-if"><code class="language-hat"><span class="kw">if</span> alarm &gt; <span class="num">9</span> [<span class="kw">set</span> alarm <span class="num">9</span>]</code></pre>
+<p>The second tells you exactly when the alarm changes. Start with
+<code>let alarm 13</code> and either version leaves nine. Try each at
+the top level and you’ll notice one more difference. The interpreter suppresses
+a direct <code>set</code>. The <code>if</code> returns the result of its
+chosen branch, so you’ll see <code>9</code> before you even ask for
+<code>alarm</code>.</p>
+<h3 id="keep-conditions-near-the-writes-they-justify">Keep conditions
+near the writes they justify</h3>
+<pre class="hat-source" data-fragment="buy"><code class="language-hat"><span class="kw">let</span> buy [
+    <span class="kw">assert</span> grain &gt;= cost
+    <span class="kw">set</span> grain grain - cost
+]</code></pre>
+<p>The condition establishes permission to subtract. The body proceeds
+under that fact. If a later operation can invalidate a fact, establish
+it again before relying on it. Knowledge of a mutable world belongs to a
+particular region of execution.</p>
+<h3 id="separate-the-schedule-from-the-laws">Separate the schedule from
+the laws</h3>
+<p>Fen is a village simulation included with Hat. It’s an example of two programs sharing a job. A program written in C remembers the villages, roads and weather. Hat describes what happens to one village or road at a time.</p>
+
+<table>
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>dawn</td>
+<td>Weather, harvest, losses, fever, alarm</td>
+</tr>
+<tr class="even">
+<td>road</td>
+<td>Gifts, theft, migration, infection</td>
+</tr>
+<tr class="odd">
+<td>supper</td>
+<td>Food, hunger, births, deaths</td>
+</tr>
+</tbody>
+</table>
+<p>C supplies the names for the current village, runs a law, checks the
+outputs and applies transfers. The candidate world is only committed
+after the complete day passes its checks.</p>
+<p>These are different boundaries. A scope may mutate its caller; the
+host decides which changes enter its world; the transaction determines
+whether the whole day's changes survive.</p>
+<p>Road traversal is also meaningful: the first village can claim the
+last available parcel. Fen calls <code>reverse_roads</code> to choose the order.
+Try <code>let reverse_roads [day % 2]</code> to reverse the route on odd days.</p>
+<h3 id="three-futures">Three futures from one morning</h3>
+<p>Fen II puts the villages, roads and weather inside a Hat record called <code>world</code>. From the extracted <code>hat</code> folder run <code>.\hat.exe fen2/fen2.hat</code>. The program settles a wetland once, then tries three ways to live through the next 96 days.</p>
+<pre class="text"><code>(day:96,theft:9,relief:22,reverse:13,original_day:0)</code></pre>
+<aside class="walkthrough"><strong>Why is the last number zero?</strong><p>Each forecast starts with <code>let world world</code>. The right-hand name reads the caller’s villages and the state that determines future weather. The left-hand name gives the forecast a local copy. When it replaces a village, the caller keeps the original. Nine people survive with theft first, 22 with relief first and 13 with theft first and the roads reversed. You can still play the original morning.</p></aside>
+<p>Open <code>fen2/play.hat</code> to read the forecast. In <code>fen2/world.hat</code>, look for <code>advance</code>. It tries one day inside a hatbox and checks that births and deaths explain the change in population before adopting the new world. These checks run during play. Chapter 9 introduces the smaller language that Hat can check before a program runs.</p>
+<h3 id="write-comments-at-the-level-of-the-reader">Write comments at the
+level of the reader</h3>
+<pre class="hat-source" data-fragment="queue"><code class="language-hat"><span class="comment"># Four meals, five people. The first successful</span>
+<span class="comment"># withdrawal silences the remaining relief opportunities.</span>
+grain &lt; folk ? [
+    <span class="num">1</span> : <span class="kw">do</span> relief
+    <span class="num">1</span> : <span class="kw">do</span> theft
+]</code></pre>
+<p>This fragment assumes relief and theft are supplied executable scopes
+in an unrestricted context. The restricted Fen module loader does not
+yet accept these named calls.</p>
+<p>Explain why a region exists or work a tiny case. Don't merely
+translate each assignment into English.</p>
+<p>When reviewing a law, ask whether a reader can answer these five
+things:</p>
+<ul>
+<li>Where does each name come from?</li>
+<li>Which writes escape this scope?</li>
+<li>Is this question asked once or repeatedly?</li>
+<li>Are we changing the world or evaluating a hypothetical future?</li>
+<li>What must be true when the operation ends?</li>
+</ul>
+<h2 id="9-checked-hat"><a class="top" href="#contents">Contents ↑</a>9. Checked Hat</h2>
+<p>Our first program always spent three sacks. What if a village has only two? <strong>Checked Hat</strong> asks you to describe which starting values are possible and what each rule promises. It checks those promises before letting you run the rule.</p>
+<p><code>state grain 0..20 = 8</code> means the village starts with eight sacks and may have anywhere from zero to twenty. <code>before.grain</code> is the amount when the purchase starts. <code>after.grain</code> is the amount when it finishes.</p>
+<p>Save this example as <code>buy.hat</code> beside <code>hat.exe</code>. Run the two PowerShell commands below it.</p>
+<pre class="hat-source" data-call="buy buy" data-result="5 2" data-example="buy.hat"><code class="language-hat"><span class="kw">state</span> grain <span class="num">0</span>..<span class="num">20</span> = <span class="num">8</span>
+<span class="kw">state</span> cost <span class="num">1</span>..<span class="num">4</span> = <span class="num">3</span>
+
+<span class="kw">let</span> buy [
+    <span class="kw">keep</span> before.grain &gt;= before.cost
+    <span class="kw">keep</span> after.grain = before.grain - before.cost
+    <span class="kw">keep</span> cost
+
+    <span class="kw">set</span> grain grain - cost
+    grain
+]</code></pre>
+<aside class="walkthrough"><strong>What can survive a purchase?</strong><p>The price stays at three. Grain must fall by exactly that price. Eight becomes five, then two. At two the next purchase cannot start. The checker also tries to establish the same promises for every other allowed price and stock level.</p></aside>
+<pre class="sourceCode powershell"><code>.\hat.exe --check buy.hat
+.\hat.exe --run buy.hat buy buy</code></pre>
+<p>The first command checks every law. The second checks the file again,
+then calls <code>buy</code> twice in the same world. After the proof summary
+you’ll see <code>5</code> and <code>2</code>. Add a third <code>buy</code> to
+see an entry refusal. The first two purchases still stand.</p>
+<h3 id="keep-timing">Where the promise lives</h3>
+<p>Declare the state first. The two ends of <code>0..20</code> are included.
+Put a world-wide promise outside the laws. Put a law’s own promises together
+just inside its opening bracket, before any instructions.</p>
+<table><thead><tr><th>Form</th><th>When it matters</th></tr></thead><tbody>
+<tr><td><code>keep grain + store = 6</code></td><td>At file scope, the total must be six at startup and after every law.</td></tr>
+<tr><td><code>keep before.grain &gt;= before.cost</code></td><td>A call can start only if there is enough grain.</td></tr>
+<tr><td><code>keep after.grain = before.grain - before.cost</code></td><td>Every admitted call must leave exactly the promised amount.</td></tr>
+<tr><td><code>keep cost</code></td><td>Inside a law, return the price you received. At file scope, preserve the initial price across all calls. Zero is a valid price to preserve.</td></tr>
+<tr><td><code>keep *</code></td><td>Forbid all writes to state, even temporary ones. Local names are still allowed.</td></tr>
+<tr><td><code>keep * except grain, store</code></td><td>Only these fields may be written. The checker inspects even the branches that cannot run.</td></tr>
+<tr><td><code>assert grain &gt;= cost</code></td><td>This must be true at this exact point in the law.</td></tr>
+</tbody></table>
+<p>For comparisons inside a law’s <code>keep</code>, qualify each field.
+A condition reading only <code>before.</code> controls admission. A reference
+to <code>after.</code> or <code>result</code> anywhere in a promise makes the whole expression an
+exit test. Write the admission check separately. Multiple entry tests run
+in order and stop on the first false one. This lets you establish a nonzero
+divisor before using it. A law with no legal entry is rejected.</p>
+<h3 id="a-boundary-invariant">When a promise can bend</h3>
+<pre class="hat-source" data-call="withdraw withdraw" data-result="5 6"><code class="language-hat"><span class="kw">state</span> grain <span class="num">0</span>..<span class="num">6</span> = <span class="num">4</span>
+<span class="kw">state</span> store <span class="num">0</span>..<span class="num">6</span> = <span class="num">2</span>
+<span class="kw">keep</span> grain + store = <span class="num">6</span>
+
+<span class="kw">let</span> withdraw [
+    <span class="kw">keep</span> before.store &gt; <span class="num">0</span>
+    <span class="kw">keep</span> * <span class="kw">except</span> grain, store
+
+    <span class="kw">set</span> store store - <span class="num">1</span>
+    <span class="kw">set</span> grain grain + <span class="num">1</span>
+    grain
+]</code></pre>
+<aside class="walkthrough"><strong>Follow one grain</strong><p>Four grain in the village and two in storage make six. The first write brings the total to five. The second brings it back to six. An <code>assert grain + store = 6</code> between those writes would fail. The file-level <code>keep</code> lets the transfer finish.</p></aside>
+<h3 id="oxygen">How much oxygen fits?</h3>
+<p>A tank can hold at most twelve units. Right now its capacity is eight. A repair could change that number. How do we keep the oxygen inside the current limit?</p>
+<pre class="hat-source" data-example="boat.hat" data-call="supply prepare prepare prepare supply" data-result="10 7 8 8 10"><code class="language-hat">state oxygen 0..12 = 6
+state capacity 1..12 = 8
+state reserve 0..12 = 4
+
+keep oxygen 0..capacity
+
+let supply [oxygen + reserve]
+
+let refill [
+    keep before.oxygen &lt; before.capacity
+    keep before.reserve &gt; 0
+    keep after.supply = before.supply
+    keep result = after.oxygen
+    set reserve reserve - 1
+    set oxygen oxygen + 1
+    oxygen
+]
+
+let prepare [
+    keep after.supply = before.supply
+    keep result 0..after.capacity
+    if oxygen &lt; capacity ^ reserve &gt; 0 [do refill]
+    oxygen
+]</code></pre>
+<pre class="text"><code>10
+7
+8
+8
+10</code></pre>
+<aside class="walkthrough"><strong>Where did the ten go?</strong><p>The boat starts with six units in the tank and four in reserve. Two calls to <code>prepare</code> bring the tank to eight. The third finds it full. All ten units are still aboard, split eight and two.</p></aside>
+<p><code>keep oxygen 0..capacity</code> includes both ends. It asks the same question as <code>oxygen &gt;= 0 ^ oxygen &lt;= capacity</code> at startup and at every law boundary. The upper end is read again each time. Spaces around the dots are optional.</p>
+<p><code>supply</code> is a named observation. It calculates something about the world without storing a second copy. <code>before.supply</code> adds the old readings and <code>after.supply</code> adds the new ones. Define the scope before referring to it in a promise. Use one arithmetic or comparison expression over scalar state and no entry condition.</p>
+<p>Inside an exit promise <code>result</code> means the number the law returns. A law gives back its last value. A path that returns null cannot meet a numeric result promise. In <code>keep result 0..after.capacity</code>, the word <code>after</code> tells us which capacity to read.</p>
+<p>Try <code>hat --explain examples/boat.hat</code>. At <code>do refill</code> the checker must establish both entry conditions. Remove the test for an empty reserve and it will show a starting state that makes the call illegal. A named call needs a legal world at the handoff. An inline <code>do [ ... ]</code> can still work on a half-finished transfer.</p>
+<h3 id="two-tanks">One rule for two tanks</h3>
+<p>Give a second tank its own capacity. Can the same test check both?</p>
+<pre class="hat-source" data-example="tanks.hat" data-call="transfer transfer" data-result="2 1"><code class="language-hat">state oxygen 0..8 = 4
+state capacity 0..8 = 6
+state spare 0..8 = 3
+state limit 0..8 = 5
+
+let fits [oxygen &lt;= capacity]
+keep do fits
+keep do fits with (oxygen:spare, capacity:limit)
+
+let transfer [
+    keep before.oxygen &lt; before.capacity
+    keep before.spare &gt; 0
+    keep result = before.spare - 1
+    set oxygen oxygen + 1
+    set spare spare - 1
+    spare
+]</code></pre>
+<pre class="text"><code>2
+1</code></pre>
+<aside class="walkthrough"><strong>Which tank is being checked?</strong><p>The first call to <code>fits</code> sees the original names. For the second, <code>oxygen</code> means <code>spare</code> and <code>capacity</code> means <code>limit</code>. Each transfer leaves one less unit in the spare tank. Both tests must still pass.</p></aside>
+<p>In a checked call with <code>with</code>, supply every scalar field the observation reads. Hat evaluates all the inputs before binding them. Use a one-expression observation without its own promises here. This form cannot write to either tank.</p>
+<h3 id="loop-keep">What stays true through a loop?</h3>
+<pre class="hat-source" data-example="row.hat" data-call="fillrow" data-result="8"><code class="language-hat">state count 0..8 = 0
+
+let fillrow [
+    keep result = 8
+    set count 0
+    each i below 8 [
+        keep count = i
+        set count count + 1
+    ]
+    count
+]</code></pre>
+<pre class="text"><code>8</code></pre>
+<aside class="walkthrough"><strong>What does i mean at the last check?</strong><p>The body runs with positions zero through seven. The promise counts completed turns. It first checks zero against zero and finishes by checking eight against eight. That last eight would be outside an eight-cell column. Changing the increment to two breaks the promise after the very first turn.</p></aside>
+<p>Put loop promises at the start of the body. They can use the loop index and names already in scope. They are checked even at entry to a zero-turn loop. Ordinary <code>assert</code> still checks a particular point in the running body.</p>
+<h3 id="call-proof">When can Hat reuse a proof?</h3>
+<pre class="hat-source" data-call="bump precise" data-result="2 3"><code class="language-hat">state x 0..4 = 1
+let inc [
+    keep before.x &lt; 4
+    keep result 1..4
+    set x x + 1
+]
+let bump [
+    keep before.x &lt; 4
+    keep result 1..4
+    do inc
+]
+let precise [
+    keep before.x &lt; 4
+    keep result = before.x + 1
+    do inc
+]</code></pre>
+<pre class="text"><code>2
+3</code></pre>
+<aside class="walkthrough"><strong>Same call, different question</strong><p>For <code>bump</code>, knowing that <code>inc</code> returns one through four is enough. For <code>precise</code>, the checker needs to know how the answer relates to the starting value. It checks the body again. Save this example and run <code>hat --explain</code> with its filename to see where proved ranges were reused.</p></aside>
+<p>Checked laws may call other checked laws by name as statements. Recursion is refused. The checker follows a finite number of loop turns and calls. When a budget runs out, <code>unproved</code> means it could not settle the question. A concrete failed promise instead comes with a starting state you can inspect.</p>
+<h3 id="checked-tables">How long is February?</h3>
+<p>In a checked file, give a tuple of integers a name outside the laws. Every law can read this table. None can change it. Here January occupies position zero.</p>
+<pre class="hat-source" data-example="calendar.hat" data-call="measure" data-result="28"><code class="language-hat">let days (31,28,31,30,31,30,31,31,30,31,30,31)
+state month 0..11 = 1
+state count 28..31 = 31
+
+let measure [
+    set count days.(month)
+    count
+]</code></pre>
+<pre class="text"><code>28</code></pre>
+<aside class="walkthrough"><strong>Why does the checker accept this?</strong><p>The initial month is 1, so the lookup reads the second entry, 28. The checker also considers the other eleven months. Every allowed position exists and every entry fits the range of <code>count</code>. Change the upper bound of <code>month</code> to 12 and the checker refuses the law. There is no thirteenth entry.</p></aside>
+<p>Run <code>hat --explain examples/calendar.hat</code> to inspect the proof. The table has positions 0 through 11. Its values fit an unsigned byte (<code>u8</code>). A signed byte (<code>i8</code>) can also hold negative numbers from −128 to 127. These labels describe what fits. The interpreter still uses its usual integers. Lines beginning with <code>after</code> give safe ranges for scalar state after each law across all allowed inputs. Some numbers inside those ranges may never occur.</p>
+<h3 id="law-order">Can two laws trade places?</h3>
+<p>One hungry person needs a grain. Both laws draw it from the same store. Only theft raises the alarm. A separate bell lets us try an action that has nothing to do with feeding people.</p>
+<pre class="hat-source" data-example="order.hat" data-call="theft relief" data-result="1 _"><code class="language-hat"># Two ways to feed one hungry person from the same store.
+state grain 0..2 = 0
+state store 0..2 = 2
+state alarm 0..1 = 0
+state bell 0..1 = 0
+keep grain + store = 2
+
+let theft [
+    keep * except grain, store, alarm
+    if grain = 0 [
+        set grain grain + 1
+        set store store - 1
+        set alarm 1
+    ]
+]
+
+let relief [
+    keep * except grain, store
+    if grain = 0 [
+        set grain grain + 1
+        set store store - 1
+    ]
+]
+
+let ring [set bell 1]
+let hush [set alarm 0]
+let doublecheck [
+    if alarm = 1 [set alarm 0]
+    alarm
+]
+let listen [bell]
+let silence [
+    keep before.bell = 1
+    set bell 0
+]</code></pre>
+<pre class="text"><code>1
+_</code></pre>
+<aside class="walkthrough"><strong>Why did relief do nothing?</strong><p>Theft took one grain and set the alarm to 1. Relief saw that grain was already available. Its condition failed and the law returned null, printed as an underscore. Run the laws in the opposite order and the person still eats, but the alarm stays off.</p></aside>
+<p>Use these commands from the Hat directory. Each comparison begins with fresh state. Hat checks the laws before comparing them.</p>
+<pre class="text"><code>hat --explain examples/order.hat
+hat --order examples/order.hat theft relief
+hat --order examples/order.hat theft ring
+hat --order examples/order.hat hush doublecheck
+hat --order examples/order.hat ring listen
+hat --order examples/order.hat ring silence</code></pre>
+<p><code>--explain</code> shows the entry conditions, possible reads and writes, and which fields are untouched. A write still counts if a later statement restores the old value. In a square, the listing flags reads that could see an earlier arm’s writes. It includes branches that may never run.</p>
+<p><code>--order</code> first looks for a write that might affect the other law. Theft and ringing the bell have independent effects. If the laws overlap, Hat tries every small scalar starting state allowed by the file’s keeps. Both alarm-clearing laws write the same field, yet they agree. Ringing and listening leave the same bell state, but the listener can hear different things. Silencing a quiet bell fails its entry condition, so reversing those calls can prevent the pair from completing.</p>
+<p>The comparison covers whether both calls can finish, the final state and the answer from each named law. It ignores intermediate states, the order of printed answers and sequences in which neither order finishes. Independent effects give a conditional guarantee whenever both laws can start. This does not establish that such a starting state exists. Hat never rearranges your program.</p>
+<h3 id="bounded-columns">A queue with room for 64 entries</h3>
+<p>A <strong>column</strong> is a fixed number of positions that all accept the same range of integers. A queue needs a separate count. When it holds 64 entries, its last position is 63. Save this as <code>queue.hat</code> and run <code>.\hat.exe --run queue.hat push push peek clear</code>.</p>
+<pre class="hat-source" data-example="queue.hat" data-call="push push peek clear" data-result="1 2 1 0"><code class="language-hat"># The cursor can reach 64. A queue position can only reach 63.
+state queue 0..63 = fill(64, 0)
+state head 0..64 = 0
+
+let push [
+    keep before.head &lt; 64
+    keep after.queue.(before.head) = before.head
+    set queue.(head) head
+    set head head + 1
+    head
+]
+
+let peek [
+    keep *
+    if head &gt; 0 [
+        let last head - 1
+        queue.(last)
+    ] else [0]
+]
+
+let clear [
+    each i in queue [set queue.(i) 0]
+    set head 0
+    queue.0
+]</code></pre>
+<aside class="walkthrough"><strong>Follow the cursor</strong><p>Each push stores the current position, then advances the count. You see 1 and 2. The last occupied position now contains 1. Clearing the column leaves a zero in position zero. The first promise on <code>push</code> prevents a call when the queue is full. The second checks the new cell at the old cursor. Remove the first promise and try <code>--check</code>. Hat finds the unsafe entry <code>head=64</code>.</p></aside>
+<p>The range before the equals sign controls every value written. The first number in <code>fill</code> controls how many positions exist. A guard such as <code>if head &lt; len(queue) [set queue.(head) 3]</code> is enough here because the cursor is already nonnegative. Moving the cursor inside that branch can invalidate the guard.</p>
+<h3 id="workplaces">Who got the last job?</h3>
+<p>Two workplaces each have one job. Each worker carries a number. Zero means looking for work, one means the first site and two means the second. The site numbers start at one because zero already means something. The column positions start at zero.</p>
+<p>Save this as <code>vacancy.hat</code>. Run <code>hat --run vacancy.hat claim claim release release</code>. The last four lines should read 1, 1, 0, 0.</p>
+<pre class="hat-source" data-example="vacancy.hat" data-call="claim claim release release" data-result="1 1 0 0"><code># Two workers, two workplaces. 0 means unemployed, 1 and 2 name the sites.
+state site 0..1 = 0
+state worker 0..1 = 0
+state jobs 0..2 = fill(2, 0)
+state used 0..1 = fill(2, 0)
+keep used.0 = (jobs.0 = 1) + (jobs.1 = 1)
+keep used.1 = (jobs.0 = 2) + (jobs.1 = 2)
+
+let claim [
+    keep * except jobs, used
+    keep after.used.(1 - before.site) = before.used.(1 - before.site)
+    keep after.jobs.(1 - before.worker) = before.jobs.(1 - before.worker)
+    if jobs.(worker) = 0 and used.(site) &lt; 1 [
+        set jobs.(worker) site + 1
+        set used.(site) used.(site) + 1
+    ]
+    used.(site)
+]
+
+let release [
+    keep * except jobs, used
+    keep after.used.(1 - before.site) = before.used.(1 - before.site)
+    keep after.jobs.(1 - before.worker) = before.jobs.(1 - before.worker)
+    if jobs.(worker) = site + 1 [
+        set jobs.(worker) 0
+        set used.(site) used.(site) - 1
+    ]
+    used.(site)
+]</code></pre>
+<aside class="walkthrough"><strong>Follow a ticket</strong><p>Worker zero takes the first job. The second attempt finds a ticket already in hand. Releasing twice frees just one place. With two positions, <code>1 - site</code> names the other workplace. The promise compares its old and new counts.</p></aside>
+<p>The checker tries every allowed worker and site. When a guard needs a particular cell, it can divide that cell’s possible values independently of its neighbours. Remove <code>and used.(site) &lt; 1</code> and run <code>hat --check vacancy.hat</code>. The report shows which job was already taken. Even a perfect count would leave a separate question about who gets first pick.</p>
+<h3 id="remember-a-winner">Remember the best vacancy</h3>
+<p>Suppose a worker prefers the last acceptable job they see. Their role tells them where to start looking and how many jobs to consider. Here, nine means they found nothing. A local called <code>chosen</code> remembers the winner just for this search.</p>
+<p>Save as <code>hiring.hat</code> and run <code>hat --run hiring.hat hire hire hire hire hire hire hire</code>.</p>
+<pre class="hat-source" data-example="hiring.hat" data-call="hire hire hire hire hire hire hire" data-result="1 1 1 0 0 0 9"><code># A role can consider two or three sites. Each preference bit says
+# whether this candidate beats the current winner. Allowing either answer
+# covers every possible ranking, including a market being closed.
+let base (0,2,7,5)
+let count (2,3,2,2)
+state role 0..3 = 0
+state preferred 0..1 = fill(3, 1)
+state load 0..3 = fill(9, 0)
+
+let hire [
+    keep * except load
+    keep result 0..9
+    let chosen 9
+    each candidate below 3 [
+        let j base.(role) + candidate
+        if candidate &lt; count.(role) [
+            if load.(j) &lt; 3 and preferred.(candidate) [
+                set chosen j
+            ]
+        ]
+    ]
+    # The vacancy test was inside the loop. It has to remain true here.
+    if chosen &lt; 9 [set load.(chosen) load.(chosen) + 1]
+    chosen
+]</code></pre>
+<aside class="walkthrough"><strong>Watch the last place disappear</strong><p>Role zero looks at sites zero and one. Both qualify, so one wins three times. Once it fills up, zero wins three times. The final search returns nine. Each call starts with a fresh <code>chosen</code>. Only the counts survive. The checker also tries other roles and preferences.</p></aside>
+<p>A checked law can use <code>set</code> on a numeric local declared with <code>let</code>. The new value is visible on the next turn. A promise such as <code>keep *</code> protects persistent fields and still lets you do arithmetic in locals. Loop indices and <code>it</code> stay read-only in checked code.</p>
+<h3 id="keep-each">Does every boat have a berth?</h3>
+<p>Three piers can take one, two and three boats respectively. A count of two is fine at the last pier and a disaster at the first. The state declaration alone allows two at either pier. Use <code>keep each</code> to check the limit that belongs to each position.</p>
+<pre class="hat-source" data-example="berth-limits.hat" data-call="arrive arrive arrive arrive" data-result="3 5 6 6"><code class="language-hat"># Three piers have different numbers of berths.
+let capacity (1,2,3)
+state boats 0..3 = fill(3,0)
+keep each i in boats [boats.(i) 0..capacity.(i)]
+
+let arrive [
+    each i in boats [
+        if boats.(i) &lt; capacity.(i) [
+            set boats.(i) boats.(i) + 1
+        ]
+    ]
+    boats.0 + boats.1 + boats.2
+]</code></pre>
+<aside class="walkthrough"><strong>Which pier fills first?</strong><p>Run <code>hat --run examples/berth-limits.hat arrive arrive arrive arrive</code>. The first call leaves counts of 1, 1 and 1. On the second call the first pier stays full and the other two each take another boat. The totals are 3, 5, 6 and 6.</p>
+<p>In both loops <code>i</code> takes the positions 0, 1 and 2. The ordinary <code>each</code> changes the counts. The <code>keep each</code> at the top asks the checker to establish a fact for every position initially and at law boundaries. Try changing <code>&lt;</code> to <code>&lt;=</code>. The checker shows where a boat could be admitted to a full pier.</p></aside>
+<h3 id="checked-band">Can a refused sprite leave a mark?</h3>
+<p>A sprite is a small picture drawn over a background. Here a candidate uses two sprite slots, one for each pair of rows. Each row can hold ten sprites. Imagine a busy screen where each row already holds nine or ten. We want to reserve every required place or leave the display untouched.</p>
+<p>Save this as <code>admission.hat</code>. Run <code>hat --run admission.hat submit submit</code> to see an acceptance followed by a refusal.</p>
+<pre class="hat-source" data-example="admission.hat" data-call="submit submit" data-result="1 0"><code class="language-hat"># Two adjacent spans of two rows each. Start with busy rows to exercise
+# the last available place. The two sprites cost one slot each.
+state scan 9..10 = fill(4,9)
+state used 0..40 = 0
+
+let submit [
+    keep result 0..1
+    keep after.used = before.used + 2 * result
+    keep each i in scan [after.scan.(i) = before.scan.(i) + result]
+    let ok used + 2 &lt;= 40
+    each i in band(scan,0,2) [
+        if scan.(i) = 10 [set ok 0]
+    ]
+    each i in band(scan,2,2) [
+        if scan.(i) = 10 [set ok 0]
+    ]
+    # Wait until every row has passed. A refusal on row three must
+    # leave row zero exactly as it was.
+    if ok [
+        each i in band(scan,0,2) [set scan.(i) scan.(i) + 1]
+        each i in band(scan,2,2) [set scan.(i) scan.(i) + 1]
+        set used used + 2
+    ]
+    ok
+]</code></pre>
+<aside class="walkthrough"><strong>Look at the last row</strong><p>Suppose the first three rows have space and the fourth is full. The second loop clears <code>ok</code>. There are no writes yet. Returning zero promises the original value of every row and the original total. If both loops had started writing immediately, a refusal could leave the first rows changed. Try moving the second band back one row in both places. Hat finds a double booking.</p></aside>
+<p>This proves the four-row model. In a checked band, a loop promise sees the absolute start before the first turn and start plus count after the last. A dynamic span must fit for every allowed entry. If proving this needs too many input boxes, the checker stops with an unproved result.</p>
+<p>Inside a law, <code>keep each</code> describes the outcome. Read the promise in <code>submit</code> once for each row. A result of one adds one everywhere. A result of zero leaves every count alone. In <code>examples/scanline.hat</code> the promise allows one row to change and protects all 143 others.</p>
+<h3 id="harbour">Can we visit Thursday and come back?</h3>
+<p>Imagine that today is Tuesday. The harbour master wants to know how many boats will be here on Thursday. Calling <code>day</code> twice would answer the question and also move the clock. A hatbox gives us a second harbour to try it in.</p>
+<p>Here <code>port</code> has two parts. The dock counts boats at each pier. The clock counts days from zero to seven before wrapping to zero. Each <code>state</code> line declares one field, including its path from the port. Try <code>hat --run examples/harbour.hat forecast today day forecast today day</code>.</p>
+<pre class="hat-source" data-example="harbour.hat" data-call="forecast today day forecast today day" data-result="5 0 3 6 1 5"><code class="language-hat"># Each day a boat tries each pier. A full pier turns it away.
+let capacity (1,2,3)
+state port.dock.boats 0..3 = fill(3,0)
+state port.clock.day 0..7 = 0
+keep each i in port.dock.boats [port.dock.boats.(i) 0..capacity.(i)]
+
+let day [
+    keep * except port.dock.boats, port.clock.day
+    keep result 0..6
+    keep after.port.clock.day = (before.port.clock.day + 1) % 8
+    each i in port.dock.boats [
+        if port.dock.boats.(i) &lt; capacity.(i) [
+            set port.dock.boats.(i) port.dock.boats.(i) + 1
+        ]
+    ]
+    set port.clock.day (port.clock.day + 1) % 8
+    port.dock.boats.0 + port.dock.boats.1 + port.dock.boats.2
+]
+
+let forecast [
+    keep *
+    keep result 5..6
+    keep each i in port.dock.boats [after.port.dock.boats.(i) = before.port.dock.boats.(i)]
+    hatbox (let port port, let capacity capacity, let day day) [
+        do day
+        do day
+    ]
+]
+
+let today [port.clock.day]</code></pre>
+<aside class="walkthrough"><strong>Where are the five boats?</strong><p>The first forecast runs two days in the box. Pier counts go from (0,0,0) to (1,1,1) to (1,2,2). Only the answer, five, comes back. <code>today</code> still returns zero. The first real day brings three boats. Looking two days ahead from there gives six. The clock outside still reads one.</p>
+<p>Why can the forecast promise at least five? Even if all three piers start empty, two days fill the first pier and leave at least two boats at each of the others. Try changing <code>5..6</code> to <code>6..6</code>. Hat finds a starting harbour where the promise fails.</p></aside>
+<p>In checked Hat the box must be the whole body of its law. Copy every state root, every table and each law the forecast uses under its own name. Include any laws called along the way. The box runs one or more named <code>do</code> calls and returns the last answer. Each call must be legal at the moment it runs. A forecast cannot open another forecast. <code>keep *</code> protects the outside world.</p>
+<p>Run <code>hat --emit-hat examples/harbour.hat</code> to see a version for the ordinary interpreter. Save standard output as plain text, append <code>do forecast</code> and <code>port</code> on separate lines, then run that file. You’ll see five followed by the original record. This copy has ordinary mutable data. If you change a rule, edit and recheck the source that contains the promises.</p>
+<h3 id="ferry">Can the ferry make two trips?</h3>
+<p>Five people are waiting. The ferry sails only when both seats are filled. One trip needs two passengers. Looking ahead two trips needs four. A <strong>guard</strong> is a condition checked before a law can start.</p>
+<pre class="hat-source" data-example="ferry.hat" data-call="lookahead waiting sail waiting sail waiting" data-result="1 5 3 3 1 1"><code class="language-hat"># The ferry only sails with both seats filled.
+state quay.waiting 0..6 = 5
+state quay.seats 0..1 = fill(2,0)
+
+let sail [
+    keep before.quay.waiting &gt;= 2
+    keep result = before.quay.waiting - 2
+    let aboard 0
+    each i in quay.seats [
+        keep aboard = i
+        set quay.seats.(i) 1
+        set quay.waiting quay.waiting - 1
+        set aboard aboard + 1
+    ]
+    quay.waiting
+]
+
+let lookahead [
+    keep *
+    keep before.quay.waiting &gt;= 4
+    keep result = before.quay.waiting - 4
+    hatbox (let quay quay, let sail sail) [
+        do sail
+        do sail
+    ]
+]
+
+let waiting [quay.waiting]</code></pre>
+<aside class="walkthrough"><strong>The second trip matters</strong><p>Run <code>hat --run examples/ferry.hat lookahead waiting sail waiting sail waiting</code>. The forecast leaves one person waiting in the box. Outside, five are still waiting. After one real trip, three remain. A second real trip can leave, but a fresh two-trip forecast would fail halfway through. Try <code>hat --run examples/ferry.hat sail lookahead</code>. Hat refuses the forecast before it starts.</p>
+<p>Now change the forecast guard from four to two. When two people are waiting the first trip takes them both. The second trip has nobody to take. The checker rejects that version before running it.</p></aside>
+<p>Use <code>hat --emit-hat examples/ferry.hat</code> to inspect the ordinary program. Each entry guard becomes an <code>if</code>. A blocked call returns null and leaves the quay alone. The ordinary interpreter prints no line for a bare null. Append the following two lines to the exported file to make that answer visible inside a tuple.</p>
+<pre class="text"><code>do sail
+(do lookahead, quay.waiting)</code></pre>
+<p>You’ll see <code>3</code> and then <code>(_,3)</code>. The underscore is null. The loop promise <code>keep aboard = i</code> has a different job. The checker proves it before the first seat and after each boarding. The exported loop contains just the boarding instructions. Changing the exported copy bypasses that proof.</p>
+<h3 id="checked-c">Running a proved law from C</h3>
+<p>Try <code>hat --emit-c examples/admission.hat</code>. The command checks the source first, then prints C code. Save standard output as plain text in <code>admission.c</code>. The proof message goes to standard error. Compile the file separately and link it with your caller.</p>
+<pre class="text"><code>#include &lt;stdint.h&gt;
+int hat_law_submit(int32_t *out);
+
+int main(void) {
+    int32_t accepted;
+    int status = hat_law_submit(&amp;accepted);
+    return status == 1 &amp;&amp; accepted == 1 ? 0 : 1;
+}</code></pre>
+<p>The status tells you whether the call ran. Zero means an entry promise blocked it. One means the law returned a number. Two means it returned null. Only a numeric return writes the output. Here a second call runs successfully and writes zero because the rows are full.</p>
+<p>State stays private in one C file. Use one caller at a time. Read the total with <code>hat_read_used()</code> or a row with <code>hat_read_scan(0, &amp;count)</code>. The latter returns zero for an invalid position. <code>hat_reset()</code> restores the starting values. The proof covers internal indices, so the generated loops can access the arrays directly.</p>
+<p>C output supports checked integer state, tables, columns, arithmetic, branches, assertions, loops and direct law calls. Live squares, membership tests and observations in executable expressions can still require the interpreter. The separate cartridge compiler keeps its own checks.</p>
+<h3 id="proof-limits">What a proof covers</h3>
+<p>Give <code>keep each</code> a fresh index name, a previously declared mutable column and one test in brackets. A law-local test must mention <code>after</code> or <code>result</code>. Each law has a budget of one million collection positions across proof attempts. Large combinations can exhaust the search even when the rule is true.</p>
+<p>The checker starts from the declared ranges. If a choice could go
+either way, it can divide a range into smaller ones and try each half.
+It excludes disallowed entries, follows each write, and checks the state
+handed back. A failing case can describe a legal world you never reach
+from your chosen starting values. An <strong>unproved</strong> result means
+the checker could not settle the question within its limits. Both a counterexample and an unfinished proof block execution.</p>
+<p>Checked laws support bounded integers, numeric locals, arithmetic,
+short-circuit logic, fixed membership, scalar squares, statement
+<code>if</code> and <code>else</code>, inline <code>do [ ... ]</code>
+and named law calls, pure observations and assertions. A checked column holds 1 to 256 integers. Use <code>each i in queue</code> or <code>each i below len(queue)</code> to visit it. A literal count from 0 to 256 works too. The checker allows a million simulated turns per law across all input ranges. Fixed record paths and the forecast form of hatbox are checked. Whole-record replacement, dynamic calls, general hatboxes, ambient
+execution and early returns remain outside the proof. So do the transfers
+Fen makes in C. The checker itself has not been formally verified.</p>
+<p>Limits include 16 fields, 32 laws, 32 file-level promises, 32 exit
+comparisons per law, 32 promises per loop, a million checked calls per law, 2,400 tokens, 768 parser allocations and 50,000
+input boxes per law. A search path can split at most 256 times. A box groups possible starting states by giving each scalar and each cell its own range. Run <code>hat --explain vacancy.hat</code> to see how many boxes each law tried, including the broad boxes it had to divide. The grain and cost ranges in the first example cover
+21 × 4 = 84 starting states before admission.</p>
+<h2 id="12-design-notebook-keep"><a class="top" href="#contents">Contents ↑</a>10. Repair a broken selection</h2>
+<p>Imagine a menu with two items. Each item has a number. The left slot holds item three, the right holds seven and you’ve selected three. If someone replaces three with four, which item should the menu highlight?</p>
+<p>We’ll keep the selection whenever the item is still available. Otherwise we’ll move it to the right slot. Save this as <code>menu.hat</code> and run <code>.\hat.exe --run menu.hat replace</code>. Look for a final answer of seven.</p>
+<pre class="hat-source" data-call="replace" data-result="7"><code class="language-hat"><span class="kw">state</span> left <span class="num">1</span>..<span class="num">8</span> = <span class="num">3</span>
+<span class="kw">state</span> right <span class="num">1</span>..<span class="num">8</span> = <span class="num">7</span>
+<span class="kw">state</span> selected <span class="num">1</span>..<span class="num">8</span> = <span class="num">3</span>
+<span class="kw">state</span> incoming <span class="num">1</span>..<span class="num">8</span> = <span class="num">4</span>
+
+<span class="kw">keep</span> selected <span class="kw">in</span> (left, right)
+
+<span class="kw">let</span> replace [
+    <span class="kw">keep</span> * <span class="kw">except</span> left, selected
+    <span class="kw">keep</span> after.left = before.incoming
+
+    <span class="kw">set</span> left incoming
+    <span class="kw">if</span> ~(selected <span class="kw">in</span> (left, right)) [
+        <span class="kw">set</span> selected right
+    ]
+    selected
+]</code></pre>
+<aside class="walkthrough"><strong>Watch the repair</strong><p>The first write leaves slots four and seven. Three has disappeared, so the law selects seven. If the second slot had also held three, there would have been no need to move the selection. Membership compares numbers. Give two swords different identifiers if their separate histories matter.</p></aside>
+<h3 id="lost-selection">Let the checker catch you</h3>
+<p>Here’s the same mistake in a smaller world. Save this as
+<code>lost.hat</code> and run <code>.\hat.exe --check lost.hat</code>.</p>
+<pre class="hat-source" data-reject="keep on line 4 failed"><code class="language-hat"><span class="kw">state</span> left <span class="num">1</span>..<span class="num">2</span> = <span class="num">1</span>
+<span class="kw">state</span> right <span class="num">1</span>..<span class="num">2</span> = <span class="num">2</span>
+<span class="kw">state</span> selected <span class="num">1</span>..<span class="num">2</span> = <span class="num">1</span>
+<span class="kw">keep</span> selected <span class="kw">in</span> (left, right)
+
+<span class="kw">let</span> replace [
+    <span class="kw">set</span> left <span class="num">2</span>
+]</code></pre>
+<aside class="walkthrough"><strong>Why this one is rejected</strong><p>The checker can start with the selection on one and the second slot holding two. After the write both slots hold two. The promise has been broken. Restore the missing repair or prove that this starting state cannot occur.</p></aside>
+<h3>Try the repair yourself</h3>
+<p>Just below <code>set left 2</code>, add <code>set selected right</code> and check the file again. That fixes the broken promise. But what if item two was already selected and the right slot holds one? You’ve moved the highlight unnecessarily. The first example’s <code>if</code> protects that choice.</p>
+<p>That’s a useful question to take into your own programs. What exactly did you promise, and what else did you hope would happen?</p>
+<h2 id="11-quick-reference"><a class="top" href="#contents">Contents ↑</a>11. Quick reference</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Form</th>
+<th>Read it as</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>let x 4</td>
+<td>Introduce a local name</td>
+</tr>
+<tr class="even">
+<td>set x x + 1</td>
+<td>Change the nearest existing name</td>
+</tr>
+<tr class="odd">
+<td>[ ... ]</td>
+<td>Executable instructions</td>
+</tr>
+<tr class="even">
+<td>do scope</td>
+<td>Execute instructions here</td>
+</tr>
+<tr class="odd">
+<td>don / doff</td>
+<td>Enable or disable ambient execution</td>
+</tr>
+<tr class="even">
+<td>dont [ ... ]</td>
+<td>Construct an inert scope</td>
+</tr>
+<tr class="odd">
+<td>if condition [ ... ] else [ ... ]</td>
+<td>Decide once</td>
+</tr>
+<tr class="even">
+<td>x ? [ pattern : expression ... ]</td>
+<td>Ask again at every arm</td>
+</tr>
+<tr><td><code>@ it &gt; 0</code></td><td>Test the truth of a condition for the current item</td></tr>
+<tr><td><a href="#trace"><code>hat --trace file.hat</code></a></td><td>Follow tests, actions and writes on standard error</td></tr>
+<tr class="odd">
+<td>it</td>
+<td>The value at the matching boundary</td>
+</tr>
+<tr class="even">
+<td>ret value</td>
+<td>Finish the current scope with a result</td>
+</tr>
+<tr class="odd">
+<td>assert condition</td>
+<td>Continue only when the condition holds</td>
+</tr>
+<tr class="even">
+<td>(3,7)</td>
+<td>Positional tuple</td>
+</tr>
+<tr class="odd">
+<td>(hp:12,block:3)</td>
+<td>Named tuple</td>
+</tr>
+<tr class="even">
+<td>a.0 / a.hp / a.(i)</td>
+<td>Read by position, name or computed position</td>
+</tr>
+<tr class="odd">
+<td>x in tuple</td>
+<td>Test membership by equality</td>
+</tr>
+<tr class="even">
+<td>hatbox (let x x) [ ... ]</td>
+<td>Execute in isolation with an explicit input</td>
+</tr>
+<tr class="odd">
+<td>hatbox (unpack record) [ ... ]</td>
+<td>Import a record and its fields</td>
+</tr>
+<tr class="even">
+<td>pack record</td>
+<td>Reconstruct a record from visible field bindings</td>
+</tr>
+<tr><td><code>set crew.(i).cargo 1</code></td><td>Replace an existing field or position while preserving snapshots</td></tr>
+<tr><td><code>do load with (actor:worker)</code></td><td>Supply a record of local inputs for one call</td></tr>
+<tr><td><code>len(crew)</code></td><td>Count tuple positions, record fields or text characters</td></tr>
+<tr><td><code>each i in crew [ ... ]</code></td><td>Visit the original positions in order with a fresh local index</td></tr>
+<tr><td><a href="#band"><code>each i in band(rows,start,count)</code></a></td><td>Visit count absolute positions. Check the window before entering. See the <a href="#checked-band">reservation proof</a>.</td></tr>
+<tr><td><code>each i below n [ ... ]</code></td><td>Visit zero through n minus one. Read n once at the start.</td></tr>
+<tr><td><code>fill(n, value)</code></td><td>Make n positions from one evaluation of value</td></tr>
+<tr><td><code>!a</code></td><td>Flip the 31 value bits. Use <code>a &amp; !mask</code> to clear selected bits.</td></tr>
+<tr><td><code>a &amp; b</code></td><td>Keep bits set in both numbers</td></tr>
+<tr><td><code>a \ b</code> or <code>bitxor(a, b)</code></td><td>Keep bits set in exactly one number</td></tr>
+<tr><td><code>a $ b</code></td><td>Keep bits set in either number or both</td></tr>
+<tr><td><a href="#checked-tables"><code>let days (31,28,31)</code></a></td><td>Declare a read-only integer table at the top of a checked file</td></tr>
+<tr><td><code>keep each i in boats [boats.(i) 0..capacity.(i)]</code></td><td>Check every position against its own limit</td></tr>
+<tr><td><code>state port.clock.day 0..7 = 0</code></td><td>Declare a bounded field inside a fixed record</td></tr>
+<tr><td><code>hat --emit-hat file.hat</code></td><td>Print ordinary Hat with entry guards. Proved loop promises add no runtime checks.</td></tr>
+<tr><td><code>hat --emit-c file.hat</code></td><td>Print C for a supported proved program</td></tr>
+<tr><td><code>hat --explain file.hat</code></td><td>Show ranges, promises, possible reads and writes, and input boxes tried per law</td></tr>
+<tr><td><a href="#law-order"><code>hat --order file.hat a b</code></a></td><td>Compare two checked laws in both orders</td></tr>
+<tr><td><code>state x 0..10 = 4</code></td><td>Checked state with an inclusive range and initial value</td></tr>
+<tr><td><a href="#remember-a-winner"><code>set chosen j</code></a></td><td>Change a numeric local within a checked law. Only state persists between calls.</td></tr>
+<tr><td><code>state cells 0..9 = fill(64, 0)</code></td><td>64 checked positions. Each starts at zero and can hold 0 through 9. <a href="#workplaces">Compare one cell before and after a law.</a></td></tr>
+<tr><td><code>keep x + y = 6</code></td><td>Preserve the total at world boundaries</td></tr>
+<tr><td><code>keep before.x &gt; 0</code></td><td>Check admission</td></tr>
+<tr><td><code>keep after.x = before.x + 1</code></td><td>Prove the state change</td></tr>
+<tr><td><a href="#oxygen"><code>keep oxygen 0..capacity</code></a></td><td>Keep a field between inclusive limits</td></tr>
+<tr><td><code>keep result = after.x</code></td><td>Promise the returned number equals the final x</td></tr>
+<tr><td><code>keep after.supply = before.supply</code></td><td>Preserve a named observation</td></tr>
+<tr><td><a href="#two-tanks"><code>keep do fits with (oxygen:spare, capacity:limit)</code></a></td><td>Reuse a test on another pair of fields</td></tr>
+<tr><td><a href="#loop-keep"><code>each i below 8 [keep count = i; …]</code></a></td><td>Check before the loop and after every turn</td></tr>
+<tr><td><code>keep x</code></td><td>Preserve the value</td></tr>
+<tr><td><code>keep * except x</code></td><td>Permit writes only to x</td></tr>
+</tbody>
+</table>
+<h3 id="what-fieldwork-does-not-yet-offer">What Hat does not yet
+offer</h3>
+<p>Checked files allow up to 16 state fields and tables combined. Tables contain 2 to 256 integer literals. Ordinary Hat retains its usual mutable bindings. Checked Hat accepts a limited set of <a href="#bounded-columns">column operations</a>. General nested updates, named call inputs, dynamic tuple construction and bitwise operations require ordinary Hat. Restricted app modules still exclude columns. Tuples have fixed sizes. Changing the number of positions means supplying a new tuple. Hat reuses private storage on writes and copies shared containers along the affected path.</p>
+<p><code>fill</code> accepts counts from 0 through 1,048,576. An invalid count gives null. Both arguments still run for zero or an invalid count. A nonpositive or nonnumeric bound gives <code>each ... below</code> zero turns and a null result. Negative or nonnumeric inputs to any bitwise operation give null.</p>
+<p>A call with unnamed inputs or more than 128 fields returns null. A non-tuple gives null for <code>len</code> and zero turns for <code>each</code>. Hat has no conventional closures, general destructuring, full string library or language-level module system.</p>
+<p>Ordinary execution has fixed-capacity frame storage and other
+resource limitations. It is not a hardened sandbox. Runtime name lookup
+can silently produce null.</p>
+<p>There is also an experimental Game Boy Color compiler. It reads ordinary Hat programs written for a cartridge, including an input record, game state and a view. A local such as <code>let count 0</code> can change with <code>set count count + 1</code> inside a fixed loop. The compiler checks the range across turns and reserves storage for the largest and smallest possible values. It can refuse a calculation whose safety it cannot establish. Named groups in state can contain scalar fields and fixed byte columns. The generator flattens their paths. Replace individual leaves or cells. A native band needs a fixed state column of 1 to 255 positions. Live squares and entire checked files cannot be compiled into cartridges yet. Open <code>gbc/README.md</code> for the build and replay instructions.</p>
+<p>When effects overlap, order checking stops at 50,000 combinations before file keeps and cannot enumerate mutable columns. An unknown result settles nothing. The arm listing shows up to 256 arms. It does not certify individual arm swaps.</p>
+<p>The command-line debugger prints a trace as the program runs. It has no breakpoints or interactive stepping. A private write inside a hatbox can still be discarded. Check the box result or rejection before assuming the outer world changed. Embedded C hosts do not emit this trace.</p>
+<h2 id="10-the-host-boundary"><a class="top" href="#contents">Contents ↑</a>12. Optional · Call Hat from C</h2>
+<p>This chapter is for readers who already write C. A program that runs Hat inside itself is called a <strong>host</strong>. Here the host creates a place to store Hat names, teaches Hat a rule called <code>spend</code> and asks it for a number. Save this as <code>host.c</code> beside <code>hat.c</code>.</p>
+<div class="sourceCode" id="cb62"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&quot;hat.h&quot;</span></span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb62-5"><a href="#cb62-5" aria-hidden="true" tabindex="-1"></a>    Hat <span class="op">*</span>h <span class="op">=</span> hat_open<span class="op">();</span></span>
+<span id="cb62-6"><a href="#cb62-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(!</span>h<span class="op">)</span> <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb62-7"><a href="#cb62-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-8"><a href="#cb62-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(!</span>hat_load<span class="op">(</span>h<span class="op">,</span> <span class="st">&quot;let grain 8; let spend [&quot;</span></span>
+<span id="cb62-9"><a href="#cb62-9" aria-hidden="true" tabindex="-1"></a>                     <span class="st">&quot;assert grain &gt;= 3; set grain grain - 3; grain]&quot;</span><span class="op">))</span> <span class="op">{</span></span>
+<span id="cb62-10"><a href="#cb62-10" aria-hidden="true" tabindex="-1"></a>        hat_close<span class="op">(</span>h<span class="op">);</span></span>
+<span id="cb62-11"><a href="#cb62-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb62-12"><a href="#cb62-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb62-13"><a href="#cb62-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-14"><a href="#cb62-14" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> remaining<span class="op">;</span></span>
+<span id="cb62-15"><a href="#cb62-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>hat_do_number<span class="op">(</span>h<span class="op">,</span> <span class="st">&quot;spend&quot;</span><span class="op">,</span> <span class="op">&amp;</span>remaining<span class="op">))</span></span>
+<span id="cb62-16"><a href="#cb62-16" aria-hidden="true" tabindex="-1"></a>        printf<span class="op">(</span><span class="st">&quot;</span><span class="sc">%d\n</span><span class="st">&quot;</span><span class="op">,</span> remaining<span class="op">);</span></span>
+<span id="cb62-17"><a href="#cb62-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-18"><a href="#cb62-18" aria-hidden="true" tabindex="-1"></a>    hat_close<span class="op">(</span>h<span class="op">);</span></span>
+<span id="cb62-19"><a href="#cb62-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb62-20"><a href="#cb62-20" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Build beside hat.c and hat.h:</p>
+<div class="sourceCode" id="cb63"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gcc</span> <span class="at">-std</span><span class="op">=</span>c11 <span class="at">-DHAT_EMBEDDED</span> hat.c host.c <span class="at">-o</span> host</span></code></pre></div>
+<p>The example prints 5. Hat_load is for trusted source: parser
+diagnostics may be fatal.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>hat_open / hat_close</td>
+<td>Create and destroy context</td>
+</tr>
+<tr class="even">
+<td>hat_load</td>
+<td>Load trusted source into an ordinary context</td>
+</tr>
+<tr class="odd">
+<td>hat_has_scope</td>
+<td>Find named executable scope</td>
+</tr>
+<tr class="even">
+<td>hat_do_number</td>
+<td>Execute it and copy a numeric result</td>
+</tr>
+<tr><td>hat_last_rejection</td><td>Read the reason for a hatbox rejection after hat_load, hat_do_number or hat_do_rows. NULL means that call had no rejected box.</td></tr>
+<tr class="odd">
+<td>hat_get_number</td>
+<td>Read numeric binding</td>
+</tr>
+<tr class="even">
+<td>hat_set_number</td>
+<td>Write existing numeric binding in ordinary context</td>
+</tr>
+<tr class="odd">
+<td>hat_do_rows</td>
+<td>Copy tuple-shaped numeric/text rows</td>
+</tr>
+<tr class="even">
+<td>hat_load_module</td>
+<td>Validate a restricted editable module</td>
+</tr>
+<tr class="odd">
+<td>hat_compile_checked</td>
+<td>Check and install a fresh checked context</td>
+</tr>
+<tr class="even">
+<td>hat_can_call</td>
+<td>Test whether a named call is admissible</td>
+</tr>
+</tbody>
+</table>
+<p>A false return from hat_do_number can mean no numeric value was
+produced. It is not proof that nothing ran or that nothing changed.</p>
+<p>There are three distinct profiles:</p>
+<ul>
+<li><strong>Ordinary Hat:</strong> full interpreter, trusted
+source.</li>
+<li><strong>Editable modules:</strong> restricted syntax for laws and
+views; no arbitrary named calls in handlers.</li>
+<li><strong>Checked Hat:</strong> verified bounded integer laws, no
+direct host mutation or source injection after installation.</li>
+</ul>
+<p>Checked embedding also requires the HAT_PROOFS compilation definition
+alongside HAT_EMBEDDED. Serialise checked compilation because parser
+scratch storage is shared.</p>
+<p>Fen validates a reload by simulating a complete day on a copy before
+accepting the change. This is good transactional design but is not a
+proof that all future days will be valid.</p>
+<footer>Hat Field Guide</footer></main><script>
+document.querySelectorAll('pre').forEach(pre=>{
+  if(!pre.querySelector('code')||pre.classList.contains('text'))return;
+  const wrapper=document.createElement('div');wrapper.className='codewrap';
+  pre.before(wrapper);wrapper.append(pre);
+  const button=document.createElement('button');button.className='copy';button.textContent='Copy';
+  button.setAttribute('aria-label','Copy code');wrapper.append(button);
+  button.addEventListener('click',async()=>{
+    const code=pre.querySelector('code').textContent;
+    try {await navigator.clipboard.writeText(code);button.textContent='Copied';}
+    catch(e){const t=document.createElement('textarea');t.value=code;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();button.textContent=ok?'Copied':'Select code';}
+    setTimeout(()=>button.textContent='Copy',1400);
+  });
+});
+</script></body></html>
